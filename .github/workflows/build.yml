@@ -30,6 +30,7 @@ jobs:
       - name: Build (unsigned)
         working-directory: StitchApp
         run: |
+          set -o pipefail
           xcodebuild build \
             -project StitchApp.xcodeproj \
             -scheme StitchApp \
@@ -38,7 +39,10 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGN_IDENTITY="" \
+            2>&1 | tee build-output.log
+          echo "--- LAST 150 LINES OF BUILD LOG ---"
+          tail -150 build-output.log
 
       - name: Package unsigned IPA
         working-directory: StitchApp
@@ -71,13 +75,17 @@ jobs:
       - name: Build for Simulator
         working-directory: StitchApp
         run: |
+          set -o pipefail
           xcodebuild build \
             -project StitchApp.xcodeproj \
             -scheme StitchApp \
             -configuration Debug \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build-sim
+            -derivedDataPath build-sim \
+            2>&1 | tee build-sim.log
+          echo "--- LAST 150 LINES OF SIM BUILD LOG ---"
+          tail -150 build-sim.log
 
       - name: Boot simulator, install, launch, screenshot
         working-directory: StitchApp
