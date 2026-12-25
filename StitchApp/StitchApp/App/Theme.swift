@@ -12,3 +12,4 @@ enum Theme {
     static let emptyCell = Color(red: 0.42, green: 0.44, blue: 0.46)
     static let symbolColor = Color.black.opacity(0.55)
 }
+  
