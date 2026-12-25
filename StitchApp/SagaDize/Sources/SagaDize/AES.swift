@@ -11,21 +11,26 @@ enum AES {
 
         var out = Data(count: data.count + 16)
         var moved = 0
-        let status = out.withUnsafeMutableBytes { outBuf -> CCryptStatus in
-            data.withUnsafeBytes { inBuf -> CCryptStatus in
-                CCCrypt(
-                    CCOperation(kCCDecrypt),
-                    CCAlgorithm(kCCAlgorithmAES),
-                    CCOptions(kCCOptionPKCS7Padding),
-                    [UInt8](key), key.count,
-                    [UInt8](iv),
-                    inBuf.baseAddress, data.count,
-                    outBuf.baseAddress, outBuf.count,
-                    &moved
-                )
+        let status: CCryptStatus = key.withUnsafeBytes { keyBuf -> CCryptStatus in
+            iv.withUnsafeBytes { ivBuf -> CCryptStatus in
+                data.withUnsafeBytes { inBuf -> CCryptStatus in
+                    out.withUnsafeMutableBytes { outBuf -> CCryptStatus in
+                        CCCrypt(
+                            CCOperation(kCCDecrypt),
+                            CCAlgorithm(kCCAlgorithmAES),
+                            CCOptions(kCCOptionPKCS7Padding),
+                            keyBuf.baseAddress, key.count,
+                            ivBuf.baseAddress,
+                            inBuf.baseAddress, data.count,
+                            outBuf.baseAddress, outBuf.count,
+                            &moved
+                        )
+                    }
+                }
             }
         }
-        guard status == errSecSuccess else { throw SagaDizeError.decryptionFailed }
+        // 0 == kCCSuccess / errSecSuccess
+        guard status == 0 else { throw SagaDizeError.decryptionFailed }
         return out.prefix(moved)
     }
 }

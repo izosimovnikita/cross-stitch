@@ -77,7 +77,8 @@ enum XpubXML {
             stack.append(node)
         }
 
-        func parser(_ parser: XMLParser, didEndElement elementName: String) {
+        func parser(_ parser: XMLParser, didEndElement elementName: String,
+                    namespaceURI: String?, qualifiedName qName: String?) {
             if stack.count > 1 { stack.removeLast() }
         }
 
