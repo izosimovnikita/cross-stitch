@@ -4,14 +4,14 @@ import XCTest
 
 final class PatternKitTests: XCTestCase {
 
-    func makePattern() -> Pattern {
+    func makePattern() -> PatternKit.Pattern {
         let colors = [
             StitchColor(dmcNumber: 334, hex: "#2E5BFF"),
             StitchColor(dmcNumber: 666, hex: "#E8112D"),
         ]
         // 2x2: [[1,0],[nil,1]]  (0 = синий, 1 = красный, nil = пусто)
         let cells: [Int?] = [1, 0, nil, 1]
-        return Pattern(name: "test", width: 2, height: 2, colors: colors, cells: cells)
+        return PatternKit.Pattern(name: "test", width: 2, height: 2, colors: colors, cells: cells)
     }
 
     func testColorIndex() {

@@ -89,7 +89,7 @@ public enum PDFPatternImporter {
 
     private static func render(page: PDFPage, maxDimension: Int) -> UIImage? {
         let bounds = page.bounds(for: .mediaBox)
-        let scale = min(maxDimension / max(bounds.width, bounds.height), 4.0)
+        let scale = min(Double(maxDimension) / max(bounds.width, bounds.height), 4.0)
         let size = CGSize(width: bounds.width * scale, height: bounds.height * scale)
         let format = UIGraphicsImageRendererFormat.default()
         format.scale = 1
