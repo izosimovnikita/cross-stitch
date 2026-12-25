@@ -1,0 +1,15 @@
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+build-sim/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# XcodeGen output (regenerated in CI)
+StitchApp/StitchApp.xcodeproj/
+
+# macOS
+.DS_Store

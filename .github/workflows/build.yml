@@ -1,0 +1,104 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "StitchApp/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Run unit tests (PatternKit, PDFPattern)
+        run: |
+          cd StitchApp/PatternKit && swift test
+          cd ../PDFPattern && swift test
+
+      - name: Generate Xcode project
+        working-directory: StitchApp
+        run: xcodegen generate
+
+      - name: Build (unsigned)
+        working-directory: StitchApp
+        run: |
+          xcodebuild build \
+            -project StitchApp.xcodeproj \
+            -scheme StitchApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package unsigned IPA
+        working-directory: StitchApp
+        run: |
+          APP=$(find build -name "StitchApp.app" -type d | head -1)
+          mkdir -p payload
+          cp -R "$APP" payload/StitchApp.app
+          zip -qr StitchApp-unsigned.ipa payload
+          ls -lh StitchApp-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StitchApp-unsigned-ipa
+          path: StitchApp/StitchApp-unsigned.ipa
+
+  simulator:
+    name: Build & screenshot (iOS Simulator)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: StitchApp
+        run: xcodegen generate
+
+      - name: Build for Simulator
+        working-directory: StitchApp
+        run: |
+          xcodebuild build \
+            -project StitchApp.xcodeproj \
+            -scheme StitchApp \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build-sim
+
+      - name: Boot simulator, install, launch, screenshot
+        working-directory: StitchApp
+        run: |
+          DEVICE_ID=$(xcrun simctl list devices available --json | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)
+          ips = [dev for v in d['devices'].values() for dev in v if dev['isAvailable'] and dev['name'].startswith('iPhone')]
+          ips.sort(key=lambda x: x['name'])
+          print(ips[-1]['udid'])
+          ")
+          echo "Device: $DEVICE_ID"
+          xcrun simctl boot "$DEVICE_ID" || true
+          APP=$(find build-sim -name "StitchApp.app" -type d | head -1)
+          xcrun simctl install "$DEVICE_ID" "$APP"
+          xcrun simctl launch "$DEVICE_ID" com.godez.stitchapp
+          sleep 10
+          xcrun simctl io "$DEVICE_ID" screenshot simulator-home.png
+          xcrun simctl shutdown "$DEVICE_ID"
+
+      - name: Upload simulator screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-screenshot
+          path: StitchApp/simulator-home.png

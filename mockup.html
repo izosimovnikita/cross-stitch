@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>StitchApp — мокап</title>
+<style>
+  :root{
+    --bg:#121216; --bg2:#1b1b21; --bg3:#26262e; --line:#33333d;
+    --txt:#ececf1; --dim:#9a9aa6; --accent:#ffb347; --good:#5ec26a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{background:#0a0a0d;color:var(--txt);font-family:-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden;}
+  .phone{max-width:430px;height:100%;margin:0 auto;position:relative;display:flex;flex-direction:column;background:var(--bg);}
+
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg);}
+  .screen.active{display:flex;}
+  .topbar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg2);flex:0 0 auto;}
+  .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg3);color:var(--txt);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;}
+  .iconbtn:active{transform:scale(.94);}
+  .title{flex:1;min-width:0;}
+  .title h1{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .title .sub{font-size:11px;color:var(--dim);}
+  .progressbar{height:5px;border-radius:3px;background:var(--bg3);overflow:hidden;margin-top:5px;}
+  .progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ff8c42);border-radius:3px;transition:width .25s;}
+
+  .list{flex:1;overflow-y:auto;padding:14px;}
+  .card{display:flex;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;cursor:pointer;}
+  .card:active{transform:scale(.98);}
+  .thumb{width:64px;border-radius:8px;background:#fff;flex:0 0 auto;}
+  .cardinfo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+  .cardinfo h2{font-size:15px;}
+  .cardinfo .meta{font-size:12px;color:var(--dim);}
+  .pct{font-size:12px;color:var(--accent);font-weight:600;}
+  .addbtn{display:block;width:100%;padding:14px;border-radius:14px;border:1px dashed var(--line);background:transparent;color:var(--dim);font-size:14px;cursor:pointer;}
+
+  #gridWrap{flex:1;position:relative;overflow:hidden;touch-action:none;}
+  #grid{position:absolute;inset:0;width:100%;height:100%;}
+  .zoomhint{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--dim);background:#0009;padding:4px 10px;border-radius:8px;pointer-events:none;}
+  .toolbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 10px 10px;background:var(--bg2);border-top:1px solid var(--line);overflow-x:auto;}
+  .tool{min-width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--bg3);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:19px;cursor:pointer;flex:0 0 auto;}
+  .tool span{font-size:9px;color:var(--dim);}
+  .tool.on{border-color:var(--accent);background:#3a2f1e;}
+  .tool:active{transform:scale(.94);}
+  .swatch{width:26px;height:26px;border-radius:8px;border:2px solid #0008;box-shadow:0 0 0 1px #fff2;}
+
+  .backdrop{position:absolute;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;}
+  .backdrop.show{opacity:1;pointer-events:auto;}
+  .sheet{position:absolute;left:0;right:0;bottom:0;max-height:75%;background:var(--bg2);border-radius:18px 18px 0 0;border-top:1px solid var(--line);transform:translateY(105%);transition:transform .25s ease;z-index:50;display:flex;flex-direction:column;}
+  .sheet.show{transform:translateY(0);}
+  .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 4px;flex:0 0 auto;}
+  .sheet h3{font-size:14px;padding:8px 16px;color:var(--dim);font-weight:600;}
+  .sheetlist{overflow-y:auto;padding:0 10px 14px;}
+  .searchrow{display:flex;gap:8px;padding:4px 12px 10px;}
+  .searchrow input{flex:1;background:var(--bg3);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:9px 12px;font-size:14px;outline:none;}
+  .searchrow button{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg3);color:var(--dim);font-size:12px;cursor:pointer;}
+  .colorrow{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;cursor:pointer;}
+  .colorrow.sel{background:var(--bg3);}
+  .sw{width:34px;height:34px;border-radius:9px;border:2px solid #0008;flex:0 0 auto;}
+  .ci{flex:1;min-width:0;}
+  .ci b{font-size:14px;}
+  .ci .d{font-size:12px;color:var(--dim);}
+  .cp{font-size:12px;text-align:right;}
+  .cp .p{color:var(--accent);font-weight:600;}
+  .menurow{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;font-size:15px;cursor:pointer;}
+  .menurow:active{background:var(--bg3);}
+  .menurow .mi{width:30px;text-align:center;font-size:17px;}
+  .menurow.danger{color:#ff6b6b;}
+
+  .page{flex:1;overflow-y:auto;padding:16px;}
+  .block{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;}
+  .block h4{font-size:13px;color:var(--dim);margin-bottom:12px;font-weight:600;}
+  .ringwrap{display:flex;align-items:center;gap:18px;}
+  .ring{width:110px;height:110px;flex:0 0 auto;}
+  .ring .big{font-size:22px;font-weight:700;fill:var(--txt);}
+  .ring .small{font-size:9px;fill:var(--dim);}
+  .statline{font-size:13px;color:var(--dim);line-height:1.9;}
+  .statline b{color:var(--txt);}
+  .heat{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;}
+  .heat i{aspect-ratio:1;border-radius:3px;background:var(--bg3);}
+  .calcrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .calcrow:last-child{border-bottom:none;}
+  .calcrow .v{font-weight:700;color:var(--accent);}
+  .calcrow select{background:var(--bg3);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 8px;font-size:14px;}
+  .hint{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5;}
+
+  #toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%) translateY(10px);background:#000d;border:1px solid var(--line);color:var(--txt);padding:10px 18px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;z-index:99;pointer-events:none;white-space:nowrap;}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- ЭКРАН 1: СПИСОК СХЕМ -->
+  <div class="screen active" id="scList">
+    <div class="topbar"><div class="title"><h1>Мои схемы</h1><div class="sub">1 схема · демо</div></div>
+      <button class="iconbtn" onclick="toast('Облако — позже')">☁</button></div>
+    <div class="list">
+      <div class="card" onclick="openPattern()">
+        <canvas class="thumb" id="thumb1"></canvas>
+        <div class="cardinfo">
+          <h2>Гальшат (демо-схема)</h2><div class="meta">30×36 · 5 цветов DMC</div>
+          <div class="progressbar"><i id="listProg" style="width:0%"></i></div>
+          <div class="pct" id="listPct">0%</div>
+        </div></div>
+      <button class="addbtn" onclick="toast('Демо: импорт .pdf / .saga / .dize через «Файлы»')">+ Импортировать схему</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 2: ВЫШИВАНИЕ -->
+  <div class="screen" id="scGrid">
+    <div class="topbar">
+      <button class="iconbtn" onclick="goList()">‹</button>
+      <div class="title"><h1>Гальшат (демо)</h1>
+        <div class="sub" id="gridSub">0 из 0 стежков</div>
+        <div class="progressbar"><i id="gridProg" style="width:0%"></i></div></div>
+      <button class="iconbtn" onclick="openSheet('sheetMenu')">⋯</button>
+    </div>
+    <div id="gridWrap">
+      <canvas id="grid"></canvas>
+      <div class="zoomhint">1 палец — отметить · 2 пальца — зум/сдвиг · двойной тап — вписать</div>
+    </div>
+    <div class="toolbar">
+      <button class="tool" onclick="openSheet('sheetPalette')">
+        <div class="swatch" id="swBig"></div><span id="swNum">DMC</span></button>
+      <button class="tool" id="tIso" onclick="toggleIso()"><b>◐</b><span>Изоляция</span></button>
+      <button class="tool" id="tEraser" onclick="toggleEraser()"><b>⌫</b><span>Ластик</span></button>
+      <button class="tool" onclick="undo()"><b>↩</b><span>Отмена</span></button>
+      <button class="tool" onclick="fitView();draw()"><b>⛶</b><span>Вписать</span></button>
+      <button class="tool" onclick="openPatternPage('pageStats')"><b>📊</b><span>Прогресс</span></button>
+    </div>
+  </div>
+
+  <!-- ПРОГРЕСС -->
+  <div class="screen" id="pageStats">
+    <div class="topbar"><button class="iconbtn" onclick="closePage()">‹</button>
+      <div class="title"><h1>Прогресс</h1></div></div>
+    <div class="page">
+      <div class="block"><div class="ringwrap">
+        <svg class="ring" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#26262e" stroke-width="10"/>
+          <circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="#ffb347" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/>
+          <text x="60" y="58" text-anchor="middle" class="big" id="ringPct">0%</text>
+          <text x="60" y="74" text-anchor="middle" class="small">готово</text>
+        </svg>
+        <div class="statline" id="statLines"></div></div></div>
+      <div class="block"><h4>Активность за 10 недель</h4><div class="heat" id="heat"></div></div>
+      <div class="block"><h4>Осталось по цветам</h4><div id="remainList"></div></div>
+    </div>
+  </div>
+
+  <!-- КАЛЬКУЛЯТОР -->
+  <div class="screen" id="pageCalc">
+    <div class="topbar"><button class="iconbtn" onclick="closePage()">‹</button>
+      <div class="title"><h1>Калькулятор</h1></div></div>
+    <div class="page">
+      <div class="block"><h4>Канва</h4>
+        <div class="calcrow"><span>Клеток в дюйме</span>
+          <select id="cntSel" onchange="calc()">
+            <option>11</option><option selected>14</option><option>16</option><option>18</option></select></div>
+        <div class="calcrow"><span>Стежков в ряду</span><span class="v" id="cCols"></span></div>
+        <div class="calcrow"><span>Размер по канве</span><span class="v" id="cSize"></span></div>
+        <div class="calcrow"><span>Канва с припуском 10 см</span><span class="v" id="cFab"></span></div></div>
+      <div class="block"><h4>Мулине DMC</h4>
+        <div class="calcrow"><span>Всего стежков</span><span class="v" id="cSt"></span></div>
+        <div class="calcrow"><span>Мотков на схему</span><span class="v" id="cFloss"></span></div>
+        <div class="hint">Оценка приблизительная: 2 нити на стежок, 1 моток ≈ ~1200 полных крестиков.</div></div>
+    </div>
+  </div>
+
+  <!-- ШТОРКА: ПАЛИТРА -->
+  <div class="backdrop" id="backdrop" onclick="closeSheets()"></div>
+  <div class="sheet" id="sheetPalette">
+    <div class="grab"></div><h3>Палитра · DMC</h3>
+    <div class="searchrow"><input id="palSearch" placeholder="Номер или название…" oninput="renderPalette()">
+      <button onclick="sortPal()">⇅</button></div>
+    <div class="sheetlist" id="palList"></div>
+  </div>
+
+  <!-- ШТОРКА: МЕНЮ -->
+  <div class="sheet" id="sheetMenu">
+    <div class="grab"></div>
+    <div class="sheetlist">
+      <div class="menurow" onclick="closeSheets();openPatternPage('pageStats')"><span class="mi">📊</span>Статистика и прогресс</div>
+      <div class="menurow" onclick="closeSheets();openPatternPage('pageCalc')"><span class="mi">🧮</span>Калькулятор ниток и канвы</div>
+      <div class="menurow" onclick="closeSheets();toggleAuto()"><span class="mi">⚡</span>Авто-переход цвета: <b id="autoState">вкл</b></div>
+      <div class="menurow danger" onclick="closeSheets();resetMarks()"><span class="mi">🗑</span>Сбросить прогресс</div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="dbg" style="position:absolute;top:4px;right:4px;z-index:99;background:#000c;border:1px solid #333;border-radius:8px;padding:6px 8px;font-size:10px;color:#8f8;font-family:monospace;white-space:pre;line-height:1.5;cursor:pointer;" onclick="__dbgComplete()"></div>
+</div>
+
+<script>
+var COLORS=[
+  {dmc:'B520',name:'Белый',        hex:'#f0ead8'},
+  {dmc:'310', name:'Чёрный',       hex:'#26242a'},
+  {dmc:'666', name:'Ярко-красный', hex:'#e01b24'},
+  {dmc:'334', name:'Небесный',     hex:'#4c8fbd'},
+  {dmc:'469', name:'Зелёный',      hex:'#66a03c'}
+];
+var COLS=30, ROWS=36;
+var target=new Uint8Array(COLS*ROWS);
+var marks=new Uint8Array(COLS*ROWS);
+var cur=2, iso=false, eraser=false, autoNext=true, palSort=0;
+var sessionStitches=0, undoStack=[];
+
+(function build(){
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
+    var x=(c-(COLS-1)/2)/(COLS*0.46);
+    var y=(((ROWS*0.56)-r)/(ROWS*0.46));
+    var A=x*x+y*y-1;
+    var val=A*A*A - x*x*y*y*y;
+    target[r*COLS+c]=(val<=0)?2:0;
+  }
+  var snap=target.slice();
+  for(var r2=0;r2<ROWS;r2++)for(var c2=0;c2<COLS;c2++){
+    if(target[r2*COLS+c2]!==2)continue;
+    var bd=false;
+    var nb=[[1,0],[-1,0],[0,1],[0,-1]];
+    for(var k=0;k<4;k++){
+      var rr=r2+nb[k][0],cc=c2+nb[k][1];
+      if(rr<0||cc<0||rr>=ROWS||cc>=COLS||snap[rr*COLS+cc]!==2){bd=true;break;}
+    }
+    if(bd)target[r2*COLS+c2]=1;
+  }
+  [[3,3],[3,COLS-4],[ROWS-4,3],[ROWS-4,COLS-4],[14,2],[14,COLS-3]].forEach(function(p){
+    if(p[0]<ROWS&&p[1]<COLS)target[p[0]*COLS+p[1]]=3;
+  });
+})();
+
+function $(id){return document.getElementById(id);}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});$(id).classList.add('active');}
+function goList(){show('scList');updateTop();}
+function openPattern(){show('scGrid');setTimeout(function(){resize();fitView();draw();},30);}
+function openPatternPage(id){closeSheets();show(id);if(id==='pageStats')renderStats();if(id==='pageCalc')calc();}
+function closePage(){show('scGrid');}
+function openSheet(id){$(id).classList.add('show');$('backdrop').classList.add('show');if(id==='sheetPalette')renderPalette();}
+function closeSheets(){document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('show');});$('backdrop').classList.remove('show');}
+var toastT;
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('show');},1800);}
+
+var cv=$('grid'),ctx=cv.getContext('2d');
+var scale=10,ox=0,oy=0;
+function fitView(){
+  var w=cv.clientWidth,h=cv.clientHeight;
+  scale=Math.min(w/(COLS+1.5),h/(ROWS+1.5));
+  ox=(w-COLS*scale)/2; oy=(h-ROWS*scale)/2;
+}
+function resize(){
+  var d=window.devicePixelRatio||1;
+  cv.width=cv.clientWidth*d; cv.height=cv.clientHeight*d;
+  ctx.setTransform(d,0,0,d,0,0); draw();
+}
+window.addEventListener('resize',resize);
+
+function lum(hex){var n=parseInt(hex.slice(1),16);return (0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255;}
+
+function draw(){
+  var w=cv.clientWidth,h=cv.clientHeight;
+  ctx.fillStyle='#121216';ctx.fillRect(0,0,w,h);
+  var c0=Math.max(0,Math.floor(-ox/scale)), r0=Math.max(0,Math.floor(-oy/scale));
+  var c1=Math.min(COLS-1,Math.ceil((w-ox)/scale)), r1=Math.min(ROWS-1,Math.ceil((h-oy)/scale));
+  for(var r=r0;r<=r1;r++)for(var c=c0;c<=c1;c++){
+    var i=r*COLS+c, ti=target[i], mi=marks[i];
+    var x=ox+c*scale, y=oy+r*scale, col=COLORS[ti].hex;
+    if(mi){
+      ctx.globalAlpha=1;ctx.fillStyle=col;ctx.fillRect(x,y,scale,scale);
+      ctx.strokeStyle=lum(col)>0.55?'#3a3a3a':'#ffffffcc';
+      ctx.lineWidth=Math.max(1,scale*0.14);ctx.lineCap='round';
+      var p=scale*0.22;
+      ctx.beginPath();ctx.moveTo(x+p,y+p);ctx.lineTo(x+scale-p,y+scale-p);
+      ctx.moveTo(x+scale-p,y+p);ctx.lineTo(x+p,y+scale-p);ctx.stroke();
+    }else{
+      var a=0.22;
+      if(iso&&ti!==cur)a=0.07;
+      ctx.globalAlpha=a;ctx.fillStyle=col;ctx.fillRect(x,y,scale,scale);
+    }
+  }
+  ctx.globalAlpha=1;
+  if(scale>=7){
+    ctx.strokeStyle='#ffffff14';ctx.lineWidth=1;ctx.beginPath();
+    for(var cc=c0;cc<=c1+1;cc++){var xx=Math.round(ox+cc*scale)+.5;ctx.moveTo(xx,oy+r0*scale);ctx.lineTo(xx,oy+(r1+1)*scale);}
+    for(var rr=r0;rr<=r1+1;rr++){var yy=Math.round(oy+rr*scale)+.5;ctx.moveTo(ox+c0*scale,yy);ctx.lineTo(ox+(c1+1)*scale,yy);}
+    ctx.stroke();
+    ctx.strokeStyle='#ffffff2e';ctx.lineWidth=1.5;ctx.strokeRect(ox,oy,COLS*scale,ROWS*scale);
+  }
+}
+
+var pts={},ptCount=0,stroke=null,pinch=null,lastTap=0;
+function cellAt(cx,cy){var r=cv.getBoundingClientRect();return[Math.floor((cx-r.left-ox)/scale),Math.floor((cy-r.top-oy)/scale)];}
+window.onerror=function(m){toast('JS: '+m);};
+var evlog=[];
+cv.addEventListener('pointerdown',function(e){
+  evlog.push('down '+Math.round(e.clientX)+','+Math.round(e.clientY));
+  cv.setPointerCapture(e.pointerId);
+  pts[e.pointerId]={x:e.clientX,y:e.clientY};ptCount++;
+  if(ptCount===1){stroke={cells:[],moved:0,lx:e.clientX,ly:e.clientY};paint(e.clientX,e.clientY);}
+  else{stroke=null;var p=Object.keys(pts).map(function(k){return pts[k];});pinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2};}
+});
+cv.addEventListener('pointermove',function(e){
+  if(!(e.pointerId in pts))return;
+  if(e.pointerType==='mouse'&&e.buttons===0){delete pts[e.pointerId];ptCount=Math.max(0,ptCount-1);return;}
+  evlog.push('move '+Math.round(e.clientX)+','+Math.round(e.clientY));
+  pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(ptCount===1&&stroke){paint(e.clientX,e.clientY);}
+  else if(ptCount===2&&pinch){
+    var p=Object.keys(pts).map(function(k){return pts[k];});
+    var d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),cx=(p[0].x+p[1].x)/2,cy=(p[0].y+p[1].y)/2;
+    var r=cv.getBoundingClientRect();
+    zoomAt(cx-r.left,cy-r.top,d/pinch.d);
+    ox+=cx-pinch.cx;oy+=cy-pinch.cy;draw();
+    pinch={d:d,cx:cx,cy:cy};
+  }
+});
+function up(e){
+  if(stroke&&ptCount===1){
+    if(stroke.cells.length){commitStroke();}
+    else{var now=Date.now();if(now-lastTap<300){fitView();draw();}lastTap=now;}
+  }
+  delete pts[e.pointerId];ptCount--;
+  if(ptCount<2)pinch=null;
+  if(ptCount===0)stroke=null;
+}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',function(e){e.preventDefault();var r=cv.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.12:0.9);},{passive:false});
+function zoomAt(px,py,f){
+  var ns=Math.min(60,Math.max(3,scale*f));
+  ox=px-(px-ox)*ns/scale; oy=py-(py-oy)*ns/scale; scale=ns;draw();
+}
+function paint(cx,cy){
+  if(stroke){stroke.moved+=Math.hypot(cx-stroke.lx,cy-stroke.ly);stroke.lx=cx;stroke.ly=cy;}
+  var cr=cellAt(cx,cy),c=cr[0],r=cr[1];
+  if(c<0||r<0||c>=COLS||r>=ROWS)return;
+  var i=r*COLS+c;
+  if(stroke.last===i)return;
+  if(stroke.last!==undefined&&stroke.cells.length){
+    var lastC=stroke.last%COLS,lastR=Math.floor(stroke.last/COLS);
+    line(lastC,lastR,c,r,function(cc,rr){
+      var j=rr*COLS+cc; if(stroke.last===j)return;
+      stroke.cells.push({i:j,prev:marks[j]});marks[j]=eraser?0:cur+1;
+    });
+  }else stroke.cells.push({i:i,prev:marks[i]});
+  marks[i]=eraser?0:cur+1;
+  stroke.last=i;
+  if(!eraser)sessionStitches++;
+  if(navigator.vibrate)navigator.vibrate(8);
+  draw();updateTop();
+}
+function line(x0,y0,x1,y1,fn){
+  var dx=Math.abs(x1-x0),dy=Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,err=dx-dy;
+  while(true){fn(x0,y0);if(x0===x1&&y0===y1)break;var e2=2*err;if(e2>-dy){err-=dy;x0+=sx;}if(e2<dx){err+=dx;y0+=sy;}}
+}
+function commitStroke(){
+  var changed=stroke.cells.filter(function(cc){return cc.prev!==marks[cc.i];});
+  if(changed.length){
+    undoStack.push(changed.map(function(cc){return {i:cc.i,prev:cc.prev,val:marks[cc.i]};}));
+    if(undoStack.length>200)undoStack.shift();
+    checkAutoNext();
+  }
+  stroke=null;
+}
+function undo(){
+  var op=undoStack.pop();if(!op){toast('Нечего отменять');return;}
+  op.forEach(function(o){marks[o.i]=o.prev;});
+  draw();updateTop();toast('Отменено');
+}
+
+function setSwatch(){$('swBig').style.background=COLORS[cur].hex;$('swNum').textContent=COLORS[cur].dmc;}
+function toggleIso(){iso=!iso;$('tIso').classList.toggle('on',iso);draw();toast(iso?'Изоляция цвета вкл':'Изоляция выкл');}
+function toggleEraser(){eraser=!eraser;$('tEraser').classList.toggle('on',eraser);toast(eraser?'Ластик':'Отметка');}
+function toggleAuto(){autoNext=!autoNext;$('autoState').textContent=autoNext?'вкл':'выкл';}
+function resetMarks(){marks.fill(0);undoStack.length=0;sessionStitches=0;draw();updateTop();toast('Прогресс сброшен');}
+function checkAutoNext(){
+  if(!autoNext)return;
+  if(remaining(cur)===0){
+    toast('Цвет DMC '+COLORS[cur].dmc+' завершён!');
+    for(var k=1;k<=COLORS.length;k++){var nx=(cur+k)%COLORS.length;if(remaining(nx)>0){cur=nx;setSwatch();break;}}
+  }
+}
+
+function remaining(ci){var n=0;for(var i=0;i<target.length;i++)if(target[i]===ci&&marks[i]!==ci+1)n++;return n;}
+function markedOf(ci){var n=0;for(var i=0;i<target.length;i++)if(target[i]===ci&&marks[i]===ci+1)n++;return n;}
+function totalCount(ci){var n=0;for(var i=0;i<target.length;i++)if(target[i]===ci)n++;return n;}
+function renderPalette(){
+  var q=($('palSearch').value||'').toLowerCase();
+  var idx=COLORS.map(function(c,i){return i;}).filter(function(i){
+    return COLORS[i].dmc.toLowerCase().indexOf(q)>=0||COLORS[i].name.toLowerCase().indexOf(q)>=0;});
+  if(palSort===1)idx.sort(function(a,b){return remaining(a)-remaining(b);});
+  else if(palSort===2)idx.sort(function(a,b){return totalCount(a)-totalCount(b);});
+  $('palList').innerHTML=idx.map(function(i){
+    var c=COLORS[i],tot=totalCount(i),mk=markedOf(i),p=tot?Math.round(mk/tot*100):0;
+    return '<div class="colorrow '+(i===cur?'sel':'')+'" onclick="selectColor('+i+')">'+
+      '<div class="sw" style="background:'+c.hex+'"></div>'+
+      '<div class="ci"><b>DMC '+c.dmc+'</b> · '+c.name+'<div class="d">'+mk+' из '+tot+' стежков</div></div>'+
+      '<div class="cp"><div class="p">'+p+'%</div>'+(tot-mk>0?'<div class="d">ост. '+(tot-mk)+'</div>':'<div class="d" style="color:var(--good)">✓ готово</div>')+'</div></div>';
+  }).join('');
+}
+function selectColor(i){cur=i;setSwatch();renderPalette();draw();toast('Выбран DMC '+COLORS[i].dmc);}
+function sortPal(){palSort=(palSort+1)%3;toast(['Сортировка: по номеру','Сортировка: по остатку','Сортировка: по количеству'][palSort]);renderPalette();}
+
+function totalTarget(){return target.length;}
+function doneCount(){var n=0;for(var i=0;i<target.length;i++)if(marks[i]&&target[i]===marks[i]-1)n++;return n;}
+function updateTop(){
+  var tot=totalTarget(),dn=doneCount(),p=Math.round(dn/tot*100);
+  $('gridProg').style.width=p+'%';$('gridSub').textContent=dn+' из '+tot+' стежков · '+p+'%';
+  $('listProg').style.width=p+'%';$('listPct').textContent=p+'%';
+  var mk=0;for(var i=0;i<marks.length;i++)if(marks[i])mk++;
+  var cnt={};for(var i=0;i<target.length;i++)cnt[target[i]]=(cnt[target[i]]||0)+1;
+  $('dbg').textContent='mark:'+mk+' done:'+dn+' cur:'+cur+' iso:'+iso+' er:'+eraser+
+    '\nrem2:'+remaining(2)+' t0:'+cnt[0]+' t1:'+cnt[1]+' t2:'+cnt[2]+' t3:'+cnt[3]+
+    '\n'+evlog.slice(-3).join(' | ');
+}
+function renderStats(){
+  var tot=totalTarget(),dn=doneCount(),p=dn/tot;
+  $('ringPct').textContent=Math.round(p*100)+'%';
+  $('ringArc').style.strokeDashoffset=314*(1-p);
+  $('statLines').innerHTML='Стежков всего: <b>'+tot+'</b><br>Готово: <b>'+dn+'</b> ('+Math.round(p*100)+'%)<br>За сессию: <b>'+sessionStitches+'</b><br>Осталось: <b>'+(tot-dn)+'</b>';
+  var heat=$('heat');heat.innerHTML='';
+  for(var d=0;d<98;d++){
+    var lv=(d>94)?Math.min(1,sessionStitches/100):Math.random();
+    var i=document.createElement('i');
+    i.style.background=lv<0.02?'#26262e':'rgba(255,179,71,'+(0.25+lv*0.75)+')';
+    heat.appendChild(i);
+  }
+  $('remainList').innerHTML=COLORS.map(function(c,i){
+    var rem=remaining(i);if(!rem)return '';
+    return '<div class="calcrow"><span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:'+c.hex+';vertical-align:-2px;margin-right:8px"></span>DMC '+c.dmc+'</span><span class="v">'+rem+'</span></div>';
+  }).join('')||'<div class="hint">Все цвета завершены!</div>';
+}
+function calc(){
+  var cnt=+$('cntSel').value;
+  $('cCols').textContent=COLS;
+  $('cSize').textContent=(COLS/cnt*2.54).toFixed(1)+' × '+(ROWS/cnt*2.54).toFixed(1)+' см';
+  var fw=COLS/cnt*2.54+10, fh=ROWS/cnt*2.54+10;
+  $('cFab').textContent=Math.ceil(fw/2.54)+' × '+Math.ceil(fh/2.54)+' дюймов';
+  var tot=totalTarget();
+  $('cSt').textContent=tot;
+  var byColor={};for(var i=0;i<tot;i++)byColor[target[i]]=(byColor[target[i]]||0)+1;
+  var skeins=0;for(var k in byColor)skeins+=Math.ceil(byColor[k]/1200);
+  $('cFloss').textContent='≈ '+skeins+' мотков';
+}
+function drawThumb(){
+  var t=$('thumb1'),c2=t.getContext('2d'),s=2;
+  t.width=COLS*s;t.height=ROWS*s;
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
+    c2.fillStyle=COLORS[target[r*COLS+c]].hex;c2.fillRect(c*s,r*s,s,s);}
+  t.style.width='64px';t.style.height=(ROWS/COLS*64)+'px';
+}
+
+drawThumb();setSwatch();updateTop();
+window.addEventListener('load',resize);
+// TEMP DEBUG: завершить текущий цвет (клик по debug-оверлею), для теста авто-перехода
+function __dbgComplete(){for(var i=0;i<target.length;i++)if(target[i]===cur)marks[i]=cur+1;draw();updateTop();checkAutoNext();}
+resize();
+</script>
+</body>
+</html>

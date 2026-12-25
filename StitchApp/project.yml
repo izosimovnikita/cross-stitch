@@ -1,0 +1,31 @@
+name: StitchApp
+options:
+  bundleIdPrefix: com.godez
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+packages:
+  PatternKit:
+    path: PatternKit
+  PDFPattern:
+    path: PDFPattern
+
+targets:
+  StitchApp:
+    type: application
+    platform: iOS
+    sources:
+      - StitchApp
+    dependencies:
+      - package: PatternKit
+      - package: PDFPattern
+    settings:
+      base:
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        PRODUCT_BUNDLE_IDENTIFIER: com.godez.stitchapp
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.9"
