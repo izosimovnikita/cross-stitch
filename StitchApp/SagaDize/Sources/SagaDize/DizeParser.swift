@@ -64,7 +64,7 @@ public enum DizeParser {
                     if sym.count >= 2 {
                         let code = (Int(sym[0]) << 8) | Int(sym[1])
                         let printable: Character? = (33..<127).contains(code) ? Character(UnicodeScalar(code)!) : nil
-                        symbol = printable ?? Self.symbols[abs(Int(tid)) % Self.symbols.count]
+                        symbol = printable.map { String($0) } ?? String(Self.symbols[abs(Int(tid)) % Self.symbols.count])
                     }
                     mats.append(Mat(tid: tid, rgb: rgb, number: number,
                                     name: nameStr, brand: brand, symbol: symbol))

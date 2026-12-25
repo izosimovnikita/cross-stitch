@@ -62,7 +62,7 @@ enum XpubXML {
         let root: XNode
         private var stack: [XNode]
 
-        init() {
+        override init() {
             let r = XNode(name: "__saga_root")
             root = r
             stack = [r]
