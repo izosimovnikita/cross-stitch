@@ -104,8 +104,8 @@ struct ZipReader {
         var capacity = max(1024, input.count * 8)
         while true {
             var output = [UInt8](repeating: 0, count: capacity)
-            let status = input.withUnsafeBytes { rawIn -> CompressionStatus in
-                output.withUnsafeMutableBytes { rawOut -> CompressionStatus in
+            let status = input.withUnsafeBytes { rawIn -> compression_stream_result in
+                output.withUnsafeMutableBytes { rawOut -> compression_stream_result in
                     compression_decode_buffer(
                         rawOut.baseAddress!.assumingMemoryBound(to: UInt8.self),
                         capacity,

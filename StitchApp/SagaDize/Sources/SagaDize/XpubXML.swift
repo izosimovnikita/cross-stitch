@@ -47,7 +47,7 @@ enum XpubXML {
         guard let data = wrapped.data(using: .utf8) else {
             throw SagaDizeError.xmlFailed("не удалось декодировать xpub в utf-8")
         }
-        let parser = NSXMLParser(data: data)
+        let parser = XMLParser(data: data)
         let ctx = Context()
         parser.delegate = ctx
         parser.shouldProcessNamespaces = false
