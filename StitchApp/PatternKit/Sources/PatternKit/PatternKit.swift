@@ -9,6 +9,8 @@ public struct StitchColor: Identifiable, Equatable, Hashable, Codable {
     public let hex: String
     public var symbol: String
 
+    public var id: Int { dmcNumber }
+
     public init(dmcNumber: Int, hex: String, symbol: String = "") {
         self.dmcNumber = dmcNumber
         self.hex = hex

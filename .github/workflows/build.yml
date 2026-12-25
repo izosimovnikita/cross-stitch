@@ -17,10 +17,11 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
-      - name: Run unit tests (PatternKit, PDFPattern)
+      - name: Run unit tests (PatternKit)
         run: |
+          # PDFPattern использует UIKit (только iOS), поэтому его тесты
+          # не запускаются через swift test на macOS-раннере.
           cd StitchApp/PatternKit && swift test
-          cd ../PDFPattern && swift test
 
       - name: Generate Xcode project
         working-directory: StitchApp
