@@ -58,7 +58,10 @@ final class PatternKitTests: XCTestCase {
         XCTAssertEqual(p.overallFraction(with: t), 0, accuracy: 0.0001)
         t.mark(0)
         t.mark(1)
-        XCTAssertEqual(p.overallFraction(with: t), 0.5, accuracy: 0.0001)
+        // 2 из 3 стежков (всего в паттерне 3: индексы 0, 1, 3)
+        XCTAssertEqual(p.overallFraction(with: t), 2.0 / 3.0, accuracy: 0.0001)
+        t.mark(3)
+        XCTAssertEqual(p.overallFraction(with: t), 1.0, accuracy: 0.0001)
     }
 
     func testNextIncompleteColor() {
