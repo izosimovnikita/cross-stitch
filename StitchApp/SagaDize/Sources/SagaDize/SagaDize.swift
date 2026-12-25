@@ -40,9 +40,10 @@ public enum SagaDize {
     public static func makePattern(data: Data, fileExtension: String?, name: String?) throws -> (pattern: Pattern, result: SagaDizeResult) {
         let result = try parse(data: data, fileExtension: fileExtension, name: name)
         let patternName = name ?? "Без названия"
-        let seed = "\(patternName)|\(result.w)x\(result.h)|\(result.stitchCount)"
-        let id = UUID(name: seed)
-        let pattern = makePattern(id: id, name: patternName,
+        // Детерминированный UUID из имени/размера — тем же алгоритмом, что в PatternKit.
+        let seed = Data("\(patternName)|\(result.w)x\(result.h)|\(result.stitchCount)".utf8)
+        let id = UUID(md5: seed)
+        let pattern = SagaDize.makePattern(id: id, name: patternName,
                                   w: result.w, h: result.h,
                                   palette: result.palette, cells: result.cells)
         return (pattern, result)
