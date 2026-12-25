@@ -21,11 +21,24 @@ jobs:
         run: |
           # PDFPattern использует UIKit (только iOS), поэтому его тесты
           # не запускаются через swift test на macOS-раннере.
-          cd StitchApp/PatternKit && swift test
+          cd StitchApp/PatternKit
+          set +e
+          swift test 2>&1 | tee patterngit-test.log
+          status=${PIPESTATUS[0]}
+          set -e
+          tail -c 6000 patterngit-test.log | python3 -c "import sys; print('::error title=PatternKit test tail::' + sys.stdin.read().replace('%','%25').replace('\n','%0A'))"
+          exit $status
 
       - name: Run unit tests (SagaDize, фикстура Гальшат)
         run: |
-          cd StitchApp/SagaDize && swift test
+          cd StitchApp/SagaDize
+          set +e
+          swift test 2>&1 | tee saga-test.log
+          status=${PIPESTATUS[0]}
+          set -e
+          # Дублируем хвост вывода теста в аннотацию джобы (видна без авторизации):
+          tail -c 6000 saga-test.log | python3 -c "import sys; print('::error title=SagaDize test tail::' + sys.stdin.read().replace('%','%25').replace('\n','%0A'))"
+          exit $status
 
       - name: Generate Xcode project
         working-directory: StitchApp
