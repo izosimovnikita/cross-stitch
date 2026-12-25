@@ -23,6 +23,10 @@ jobs:
           # не запускаются через swift test на macOS-раннере.
           cd StitchApp/PatternKit && swift test
 
+      - name: Run unit tests (SagaDize, фикстура Гальшат)
+        run: |
+          cd StitchApp/SagaDize && swift test
+
       - name: Generate Xcode project
         working-directory: StitchApp
         run: xcodegen generate

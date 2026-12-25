@@ -18,3 +18,16 @@ StitchApp/StitchApp.xcodeproj/
 
 # локальные скрипты с токенами
 poll_ci.py
+
+# исследовательские артефакты (скрипты, дамп-файлы, картинки)
+*.npy
+*.pkl
+__pycache__/
+simshot/
+saga_x/
+marg/
+*.ipa.zip
+
+# временные скриншоты/дамп-логи
+joblog.txt
+simulator-screenshot.zip

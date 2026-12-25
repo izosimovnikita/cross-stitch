@@ -10,6 +10,8 @@ packages:
     path: PatternKit
   PDFPattern:
     path: PDFPattern
+  SagaDize:
+    path: SagaDize
 
 targets:
   StitchApp:
@@ -20,6 +22,7 @@ targets:
     dependencies:
       - package: PatternKit
       - package: PDFPattern
+      - package: SagaDize
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
