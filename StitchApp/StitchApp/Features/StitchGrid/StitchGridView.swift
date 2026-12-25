@@ -106,9 +106,3 @@ struct StitchGridView: View {
         .padding(.vertical, 8)
     }
 }
-
-extension StitchModel {
-    var overallFraction: Double {
-        pattern.overallFraction(with: progress)
-    }
-}
