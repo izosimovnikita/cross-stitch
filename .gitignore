@@ -15,3 +15,6 @@ StitchApp/StitchApp.xcodeproj/
 .DS_Store
 "run_logs.zip"  
 "sim_log.txt"  
+
+# локальные скрипты с токенами
+poll_ci.py

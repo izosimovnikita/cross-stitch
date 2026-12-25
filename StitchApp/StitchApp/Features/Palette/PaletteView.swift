@@ -9,8 +9,14 @@ struct PaletteView: View {
 
     private var rows: [PatternColorProgress] {
         let all = model.progressRows()
-        if search.isEmpty { return all }
-        return all.filter { $0.color.dmcNumberDescription.contains(search) || $0.color.hex.lowercased().contains(search.lowercased()) }
+        let q = search.trimmingCharacters(in: .whitespaces).lowercased()
+        if q.isEmpty { return all }
+        return all.filter { matchesSearch($0, q: q) }
+    }
+
+    private func matchesSearch(_ row: PatternColorProgress, q: String) -> Bool {
+        let c = model.pattern.colors[row.colorIndex]
+        return c.dmcNumberDescription.lowercased().contains(q) || c.hex.lowercased().contains(q)
     }
 
     var body: some View {
@@ -38,11 +44,11 @@ struct PaletteView: View {
                         RoundedRectangle(cornerRadius: 6)
                             .fill(colorForIndex(row.colorIndex))
                             .frame(width: 30, height: 30)
-                            .overlay(Text(row.color.symbol.isEmpty ? row.color.dmcNumberDescription : row.color.symbol)
+                            .overlay(Text(model.pattern.colors[row.colorIndex].symbol)
                                         .font(.caption2.bold())
                                         .foregroundStyle(.black.opacity(0.6)))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(row.color.dmcNumber > 0 ? "DMC \(row.color.dmcNumber)" : row.color.hex)
+                            Text(title(for: row.colorIndex))
                                 .font(.subheadline.weight(.medium))
                                 .foregroundStyle(Theme.textPrimary)
                             Text("\(row.done) / \(row.total)")
@@ -62,6 +68,11 @@ struct PaletteView: View {
             .scrollContentBackground(.hidden)
         }
         .background(Theme.surface)
+    }
+
+    private func title(for idx: Int) -> String {
+        let color = model.pattern.colors[idx]
+        return color.dmcNumber > 0 ? "DMC \(color.dmcNumber)" : color.hex
     }
 
     private func colorForIndex(_ idx: Int) -> Color {

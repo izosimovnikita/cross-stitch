@@ -32,8 +32,9 @@ final class StitchModel: ObservableObject {
         self.progress = library.tracker(for: pattern)
         // Стартуем с первого незакрытого цвета
         let progressRows = pattern.progress(with: library.tracker(for: pattern))
+        let totals = pattern.totalsByColor()
         self.currentColorIndex = pattern.nextIncompleteColor(from: progressRows)
-            ?? pattern.colors.firstIndex { pattern.totalsByColor()[$0] ?? 0 > 0 }
+            ?? pattern.colors.indices.first { (totals[$0] ?? 0) > 0 }
             ?? 0
     }
 
@@ -85,6 +86,11 @@ final class StitchModel: ObservableObject {
 
     func progressRows() -> [PatternColorProgress] {
         pattern.progress(with: progress)
+    }
+
+    /// Общий прогресс 0...1.
+    var overallFraction: Double {
+        pattern.overallFraction(with: progress)
     }
 
     private func syncProgress() {

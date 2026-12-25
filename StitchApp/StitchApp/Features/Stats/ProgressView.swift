@@ -36,7 +36,7 @@ struct ProgressSheet: View {
                     RoundedRectangle(cornerRadius: 4)
                         .fill(colorForIndex(row.colorIndex))
                         .frame(width: 22, height: 22)
-                    Text(row.color.dmcNumber > 0 ? "DMC \(row.color.dmcNumber)" : row.color.hex)
+                    Text(title(for: row.colorIndex))
                         .font(.subheadline)
                         .foregroundStyle(Theme.textPrimary)
                     Spacer()
@@ -52,6 +52,11 @@ struct ProgressSheet: View {
             .scrollContentBackground(.hidden)
         }
         .background(Theme.surface)
+    }
+
+    private func title(for idx: Int) -> String {
+        let color = model.pattern.colors[idx]
+        return color.dmcNumber > 0 ? "DMC \(color.dmcNumber)" : color.hex
     }
 
     private func colorForIndex(_ idx: Int) -> Color {

@@ -24,7 +24,7 @@ public struct StitchColor: Identifiable, Equatable, Hashable, Codable {
 
 // MARK: - Модель узора
 
-public struct Pattern: Identifiable, Equatable, Codable {
+public struct Pattern: Identifiable, Hashable, Equatable, Codable {
     public let id: UUID
     public var name: String
     public var width: Int          // количество столбцов
@@ -51,6 +51,9 @@ public struct Pattern: Identifiable, Equatable, Codable {
 
     /// Сироним colorIndex — семантика «какой цвет в клетке (nil = пусто)».
     public func cell(atRow row: Int, col: Int) -> Int? { colorIndex(atRow: row, col: col) }
+
+    /// Общее количество стежков (не пустых клеток) в узоре.
+    public var stitchCount: Int { cells.filter { $0 != nil }.count }
 }
 
 // MARK: - Прогресс вышивания

@@ -83,7 +83,6 @@ struct GridCanvas: View {
             }
             .contentShape(Rectangle())
             .gesture(
-                SimultaneousGesture(
                     DragGesture(minimumDistance: 0)
                         .onChanged { value in
                             if abs(value.translation.width) > 4 || abs(value.translation.height) > 4 {
@@ -106,9 +105,8 @@ struct GridCanvas: View {
                             }
                             didDrag = false
                         }
-                )
             )
-            .gesture(
+            .simultaneousGesture(
                 MagnifyGesture()
                     .onChanged { value in
                         // инкрементально: zoom *= (текущий/последний magnification)
