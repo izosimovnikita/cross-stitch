@@ -13,3 +13,5 @@ StitchApp/StitchApp.xcodeproj/
 
 # macOS
 .DS_Store
+"run_logs.zip"  
+"sim_log.txt"  
