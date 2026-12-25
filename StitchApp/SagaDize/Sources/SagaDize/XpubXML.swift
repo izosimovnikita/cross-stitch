@@ -59,8 +59,14 @@ enum XpubXML {
     }
 
     private final class Context: NSObject, XMLParserDelegate {
-        let root = XNode(name: "__saga_root")
-        private var stack: [XNode] = [root]
+        let root: XNode
+        private var stack: [XNode]
+
+        init() {
+            let r = XNode(name: "__saga_root")
+            root = r
+            stack = [r]
+        }
 
         func parser(_ parser: XMLParser,
                     didStartElement elementName: String,

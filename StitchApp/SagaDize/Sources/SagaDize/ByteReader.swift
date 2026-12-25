@@ -7,6 +7,7 @@ struct ByteReader {
     private(set) var index: Int = 0
 
     init(_ data: Data) { self.data = [UInt8](data) }
+    init(_ bytes: [UInt8]) { self.data = bytes }
 
     var remaining: Int { data.count - index }
     var isAtEnd: Bool { remaining == 0 }

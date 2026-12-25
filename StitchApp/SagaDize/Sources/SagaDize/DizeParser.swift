@@ -63,9 +63,8 @@ public enum DizeParser {
                     var symbol = ""
                     if sym.count >= 2 {
                         let code = (Int(sym[0]) << 8) | Int(sym[1])
-                        symbol = (33..<127).contains(code)
-                            ? String(UnicodeScalar(code)!)
-                            : Self.symbols[abs(Int(tid)) % Self.symbols.count]
+                        let printable: Character? = (33..<127).contains(code) ? Character(UnicodeScalar(code)!) : nil
+                        symbol = printable ?? Self.symbols[abs(Int(tid)) % Self.symbols.count]
                     }
                     mats.append(Mat(tid: tid, rgb: rgb, number: number,
                                     name: nameStr, brand: brand, symbol: symbol))
@@ -94,7 +93,8 @@ public enum DizeParser {
                     knots.append((x: floorDiv(x2, 2), y: floorDiv(y2, 2), thread: thread))
                 }
             case "BACK":
-                backCount += Int(try ByteReader(payload).u32())
+                var br = ByteReader(payload)
+                backCount += Int(try br.u32())
             default:
                 break
             }
