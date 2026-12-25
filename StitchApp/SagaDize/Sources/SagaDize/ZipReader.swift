@@ -104,8 +104,9 @@ struct ZipReader {
         var capacity = max(1024, input.count * 8)
         while true {
             var output = [UInt8](repeating: 0, count: capacity)
-            let status = input.withUnsafeBytes { rawIn -> compression_stream_result in
-                output.withUnsafeMutableBytes { rawOut -> compression_stream_result in
+            // compression_decode_buffer returns Int: bytes written, 0 on failure.
+            let written = input.withUnsafeBytes { rawIn -> Int in
+                output.withUnsafeMutableBytes { rawOut -> Int in
                     compression_decode_buffer(
                         rawOut.baseAddress!.assumingMemoryBound(to: UInt8.self),
                         capacity,
@@ -116,17 +117,13 @@ struct ZipReader {
                     )
                 }
             }
-            switch status {
-            case .success:
-                out.append(contentsOf: output)
+            if written > 0 {
+                out.append(contentsOf: output.prefix(written))
                 return out
-            case .needsSpace:
+            } else {
+                // Either buffer too small or decode error — grow and retry
                 capacity *= 2
                 if capacity > 1 << 30 { throw SagaDizeError.corruptData("zlib: слишком большой выход") }
-            case .error:
-                throw SagaDizeError.corruptData("zlib: ошибка декодирования")
-            default:
-                throw SagaDizeError.corruptData("zlib: неожиданный статус")
             }
         }
     }

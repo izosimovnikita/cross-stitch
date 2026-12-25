@@ -1,0 +1,983 @@
+﻿2026-12-25T23:11:25.3326070Z Current runner version: '2.338.2'
+2026-12-25T23:11:25.3351110Z ##[group]Runner Image Provisioner
+2026-12-25T23:11:25.3351760Z Hosted Compute Agent
+2026-12-25T23:11:25.3352180Z Version: 20261207.648
+2026-12-25T23:11:25.3352660Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-25T23:11:25.3353140Z Build Date: 2026-12-07T12:11:09Z
+2026-12-25T23:11:25.3353620Z Worker ID: {3499ec0e-e079-4c2c-93d2-701c9b08327b}
+2026-12-25T23:11:25.3354340Z Region: westus
+2026-12-25T23:11:25.3354790Z Cloud: MacCloud
+2026-12-25T23:11:25.3356010Z ##[endgroup]
+2026-12-25T23:11:25.3358240Z ##[group]Operating System
+2026-12-25T23:11:25.3358740Z macOS
+2026-12-25T23:11:25.3359100Z 26.7.3
+2026-12-25T23:11:25.3359510Z 25G342
+2026-12-25T23:11:25.3359870Z ##[endgroup]
+2026-12-25T23:11:25.3360240Z ##[group]Runner Image
+2026-12-25T23:11:25.3360640Z Image: macos-26-arm64
+2026-12-25T23:11:25.3361110Z Version: 20261215.0569.1
+2026-12-25T23:11:25.3362080Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261215.0569/images/macos/macos-26-arm64-Readme.md
+2026-12-25T23:11:25.3363230Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261215.0569
+2026-12-25T23:11:25.3365090Z ##[endgroup]
+2026-12-25T23:11:25.3365960Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T23:11:25.3367860Z Contents: read
+2026-12-25T23:11:25.3368290Z Metadata: read
+2026-12-25T23:11:25.3368700Z Packages: read
+2026-12-25T23:11:25.3370130Z ##[endgroup]
+2026-12-25T23:11:25.3372170Z Secret source: Actions
+2026-12-25T23:11:25.3372810Z Cache mode: write
+2026-12-25T23:11:25.3373370Z Prepare workflow directory
+2026-12-25T23:11:25.3657720Z Prepare all required actions
+2026-12-25T23:11:25.3713170Z Getting action download info
+2026-12-25T23:11:25.7778090Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-25T23:11:26.8245010Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-25T23:11:27.0804260Z Complete job name: Build & screenshot (iOS Simulator)
+2026-12-25T23:11:27.1562100Z ##[group]Run actions/checkout@v4
+2026-12-25T23:11:27.1562940Z with:
+2026-12-25T23:11:27.1563340Z   repository: izosimovnikita/cross-stitch
+2026-12-25T23:11:27.1567610Z   token: ***
+2026-12-25T23:11:27.1568470Z   ssh-strict: true
+2026-12-25T23:11:27.1569070Z   ssh-user: git
+2026-12-25T23:11:27.1569550Z   persist-credentials: true
+2026-12-25T23:11:27.1570390Z   clean: true
+2026-12-25T23:11:27.1570810Z   sparse-checkout-cone-mode: true
+2026-12-25T23:11:27.1571240Z   fetch-depth: 1
+2026-12-25T23:11:27.1571580Z   fetch-tags: false
+2026-12-25T23:11:27.1571970Z   show-progress: true
+2026-12-25T23:11:27.1572410Z   lfs: false
+2026-12-25T23:11:27.1572760Z   submodules: false
+2026-12-25T23:11:27.1573120Z   set-safe-directory: true
+2026-12-25T23:11:27.1573630Z   allow-unsafe-pr-checkout: false
+2026-12-25T23:11:27.1574430Z ##[endgroup]
+2026-12-25T23:11:27.6356170Z Syncing repository: izosimovnikita/cross-stitch
+2026-12-25T23:11:27.6358130Z ##[group]Getting Git version info
+2026-12-25T23:11:27.6358970Z Working directory is '/Users/runner/work/cross-stitch/cross-stitch'
+2026-12-25T23:11:27.6359930Z [command]/opt/homebrew/bin/git version
+2026-12-25T23:11:27.6952150Z git version 2.56.1
+2026-12-25T23:11:27.6967130Z ##[endgroup]
+2026-12-25T23:11:27.6977370Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/c96e8531-3788-45c3-a2ca-5689d9496c26/.gitconfig'
+2026-12-25T23:11:27.6988160Z Temporarily overriding HOME='/Users/runner/work/_temp/c96e8531-3788-45c3-a2ca-5689d9496c26' before making global git config changes
+2026-12-25T23:11:27.6991390Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T23:11:27.7001470Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/cross-stitch/cross-stitch
+2026-12-25T23:11:27.7124220Z Deleting the contents of '/Users/runner/work/cross-stitch/cross-stitch'
+2026-12-25T23:11:27.7130260Z ##[group]Initializing the repository
+2026-12-25T23:11:27.7134140Z [command]/opt/homebrew/bin/git init /Users/runner/work/cross-stitch/cross-stitch
+2026-12-25T23:11:27.7331430Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-25T23:11:27.7335070Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-25T23:11:27.7338730Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-25T23:11:27.7342110Z hint: call:
+2026-12-25T23:11:27.7343720Z hint:
+2026-12-25T23:11:27.7344580Z hint: 	git config --global init.defaultBranch <name>
+2026-12-25T23:11:27.7346270Z hint:
+2026-12-25T23:11:27.7348400Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-25T23:11:27.7349170Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-25T23:11:27.7349930Z hint:
+2026-12-25T23:11:27.7350350Z hint: 	git branch -m <name>
+2026-12-25T23:11:27.7350830Z hint:
+2026-12-25T23:11:27.7351440Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-25T23:11:27.7355580Z Initialized empty Git repository in /Users/runner/work/cross-stitch/cross-stitch/.git/
+2026-12-25T23:11:27.7369420Z [command]/opt/homebrew/bin/git remote add origin https://github.com/izosimovnikita/cross-stitch
+2026-12-25T23:11:27.7453380Z ##[endgroup]
+2026-12-25T23:11:27.7454060Z ##[group]Disabling automatic garbage collection
+2026-12-25T23:11:27.7457130Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-25T23:11:27.7528960Z ##[endgroup]
+2026-12-25T23:11:27.7529710Z ##[group]Setting up auth
+2026-12-25T23:11:27.7533870Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T23:11:27.7605710Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T23:11:27.8509120Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T23:11:27.8577400Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T23:11:27.9394030Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T23:11:27.9454210Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T23:11:28.0752660Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T23:11:28.0848850Z ##[endgroup]
+2026-12-25T23:11:28.0849900Z ##[group]Fetching the repository
+2026-12-25T23:11:28.0853320Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d6a28eb2dd9bcf65f2b262608fa0960c71ca9b23:refs/remotes/origin/main
+2026-12-25T23:11:28.6304720Z From https://github.com/izosimovnikita/cross-stitch
+2026-12-25T23:11:28.6306360Z  * [new ref]         d6a28eb2dd9bcf65f2b262608fa0960c71ca9b23 -> origin/main
+2026-12-25T23:11:28.6309260Z ##[endgroup]
+2026-12-25T23:11:28.6310340Z ##[group]Determining the checkout info
+2026-12-25T23:11:28.6311650Z ##[endgroup]
+2026-12-25T23:11:28.6312460Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-25T23:11:28.6398780Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-25T23:11:28.6468190Z ##[group]Checking out the ref
+2026-12-25T23:11:28.6476530Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-25T23:11:28.6825830Z Switched to a new branch 'main'
+2026-12-25T23:11:28.6833200Z branch 'main' set up to track 'origin/main'.
+2026-12-25T23:11:28.6837200Z ##[endgroup]
+2026-12-25T23:11:28.6935840Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-25T23:11:28.7004190Z d6a28eb2dd9bcf65f2b262608fa0960c71ca9b23
+2026-12-25T23:11:28.7214460Z ##[group]Run brew install xcodegen
+2026-12-25T23:11:28.7215480Z [36;1mbrew install xcodegen[0m
+2026-12-25T23:11:28.7262920Z shell: /bin/bash -e {0}
+2026-12-25T23:11:28.7263750Z ##[endgroup]
+2026-12-25T23:11:31.3669540Z [32m==>[0m [1mDownloading bottle manifests[0m
+2026-12-25T23:11:31.3738830Z ✔︎ Bottle Manifest xcodegen (2.49.1)
+2026-12-25T23:11:31.4253920Z [32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
+2026-12-25T23:11:33.5670560Z ✔︎ Bottle xcodegen (2.49.1)
+2026-12-25T23:11:33.5844630Z [34m==>[0m [1mPouring xcodegen--2.49.1.arm64_tahoe.bottle.tar.gz[0m
+2026-12-25T23:11:34.5892270Z 🍺  /opt/homebrew/Cellar/xcodegen/2.49.1: 38 files, 10MB
+2026-12-25T23:11:34.6174610Z ##[group]Run xcodegen generate
+2026-12-25T23:11:34.6175060Z [36;1mxcodegen generate[0m
+2026-12-25T23:11:34.6215230Z shell: /bin/bash -e {0}
+2026-12-25T23:11:34.6215490Z ##[endgroup]
+2026-12-25T23:11:34.6939500Z ⚙️  Generating plists...
+2026-12-25T23:11:34.6940340Z ⚙️  Generating project...
+2026-12-25T23:11:34.7038870Z ⚙️  Writing project...
+2026-12-25T23:11:34.7103510Z Created project at /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:34.7139580Z ##[group]Run set -o pipefail
+2026-12-25T23:11:34.7139850Z [36;1mset -o pipefail[0m
+2026-12-25T23:11:34.7140120Z [36;1mxcodebuild build \[0m
+2026-12-25T23:11:34.7140390Z [36;1m  -project StitchApp.xcodeproj \[0m
+2026-12-25T23:11:34.7140690Z [36;1m  -scheme StitchApp \[0m
+2026-12-25T23:11:34.7140920Z [36;1m  -configuration Debug \[0m
+2026-12-25T23:11:34.7141180Z [36;1m  -sdk iphonesimulator \[0m
+2026-12-25T23:11:34.7141450Z [36;1m  -destination 'generic/platform=iOS Simulator' \[0m
+2026-12-25T23:11:34.7141790Z [36;1m  -derivedDataPath build-sim \[0m
+2026-12-25T23:11:34.7142080Z [36;1m  2>&1 | tee build-sim.log[0m
+2026-12-25T23:11:34.7142350Z [36;1mecho "--- LAST 150 LINES OF SIM BUILD LOG ---"[0m
+2026-12-25T23:11:34.7142690Z [36;1mtail -150 build-sim.log[0m
+2026-12-25T23:11:34.7173310Z shell: /bin/bash -e {0}
+2026-12-25T23:11:34.7173500Z ##[endgroup]
+2026-12-25T23:11:36.4793280Z Command line invocation:
+2026-12-25T23:11:36.4918060Z     /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild build -project StitchApp.xcodeproj -scheme StitchApp -configuration Debug -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build-sim
+2026-12-25T23:11:36.5020060Z 
+2026-12-25T23:11:36.5028150Z Build settings from command line:
+2026-12-25T23:11:36.5044890Z     SDKROOT = iphonesimulator26.5
+2026-12-25T23:11:36.5045230Z 
+2026-12-25T23:11:41.3842250Z Resolve Package Graph
+2026-12-25T23:11:50.4466210Z 
+2026-12-25T23:11:50.4470870Z 
+2026-12-25T23:11:50.4473340Z Resolved source packages:
+2026-12-25T23:11:50.4478450Z   PDFPattern: /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:50.4481360Z   SagaDize: /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:50.4483360Z   PatternKit: /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:50.4484680Z 
+2026-12-25T23:11:50.4637000Z 2026-12-25 23:11:50.463 xcodebuild[1352:7005] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-25T23:11:51.1906830Z ComputePackagePrebuildTargetDependencyGraph
+2026-12-25T23:11:51.3720980Z 
+2026-12-25T23:11:51.3742210Z Prepare packages
+2026-12-25T23:11:51.3744970Z 
+2026-12-25T23:11:51.3797760Z CreateBuildRequest
+2026-12-25T23:11:51.3798680Z 
+2026-12-25T23:11:51.3799070Z SendProjectDescription
+2026-12-25T23:11:51.3926240Z 
+2026-12-25T23:11:51.3926820Z CreateBuildOperation
+2026-12-25T23:11:51.3981980Z 
+2026-12-25T23:11:51.4017520Z ComputeTargetDependencyGraph
+2026-12-25T23:11:51.4548070Z note: Building targets in dependency order
+2026-12-25T23:11:51.4550290Z note: Target dependency graph (7 targets)
+2026-12-25T23:11:51.4550620Z     Target 'StitchApp' in project 'StitchApp'
+2026-12-25T23:11:51.4552670Z         ➜ Explicit dependency on target 'PatternKit' in project 'PatternKit'
+2026-12-25T23:11:51.4731740Z         ➜ Explicit dependency on target 'PDFPattern' in project 'PDFPattern'
+2026-12-25T23:11:51.4732680Z         ➜ Explicit dependency on target 'SagaDize' in project 'SagaDize'
+2026-12-25T23:11:51.4733470Z     Target 'SagaDize' in project 'SagaDize'
+2026-12-25T23:11:51.4734070Z         ➜ Explicit dependency on target 'SagaDize' in project 'SagaDize'
+2026-12-25T23:11:51.4734600Z         ➜ Explicit dependency on target 'PatternKit' in project 'PatternKit'
+2026-12-25T23:11:51.4736180Z     Target 'SagaDize' in project 'SagaDize'
+2026-12-25T23:11:51.4736700Z         ➜ Explicit dependency on target 'PatternKit' in project 'PatternKit'
+2026-12-25T23:11:51.4737250Z     Target 'PDFPattern' in project 'PDFPattern'
+2026-12-25T23:11:51.4737990Z         ➜ Explicit dependency on target 'PDFPattern' in project 'PDFPattern'
+2026-12-25T23:11:51.4738620Z         ➜ Explicit dependency on target 'PatternKit' in project 'PatternKit'
+2026-12-25T23:11:51.4739190Z     Target 'PDFPattern' in project 'PDFPattern'
+2026-12-25T23:11:51.4739790Z         ➜ Explicit dependency on target 'PatternKit' in project 'PatternKit'
+2026-12-25T23:11:51.4740830Z     Target 'PatternKit' in project 'PatternKit'
+2026-12-25T23:11:51.4741340Z         ➜ Explicit dependency on target 'PatternKit' in project 'PatternKit'
+2026-12-25T23:11:51.4742040Z     Target 'PatternKit' in project 'PatternKit' (no dependencies)
+2026-12-25T23:11:51.4743040Z 
+2026-12-25T23:11:51.4743140Z GatherProvisioningInputs
+2026-12-25T23:11:51.5396130Z 
+2026-12-25T23:11:51.5569050Z CreateBuildDescription
+2026-12-25T23:11:51.6417830Z 
+2026-12-25T23:11:51.6424790Z ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+2026-12-25T23:11:51.7763890Z 
+2026-12-25T23:11:51.7784820Z ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+2026-12-25T23:11:51.7786230Z 
+2026-12-25T23:11:51.7859090Z ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+2026-12-25T23:11:51.7988190Z 
+2026-12-25T23:11:51.8571550Z Build description signature: a06542d7ea9fca5fd2e65b43d324afaf
+2026-12-25T23:11:51.8586520Z Build description path: /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/XCBuildData/a06542d7ea9fca5fd2e65b43d324afaf.xcbuilddata
+2026-12-25T23:11:51.8971810Z ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+2026-12-25T23:11:51.9021910Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:51.9050440Z     /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+2026-12-25T23:11:53.2731740Z 
+2026-12-25T23:11:53.2744840Z CreateBuildDirectory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products
+2026-12-25T23:11:53.2749220Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:53.2750060Z     builtin-create-build-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products
+2026-12-25T23:11:53.2750990Z 
+2026-12-25T23:11:53.2751380Z CreateBuildDirectory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex
+2026-12-25T23:11:53.2752250Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:53.2752930Z     builtin-create-build-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex
+2026-12-25T23:11:53.2753420Z 
+2026-12-25T23:11:53.2754320Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp-0a4017fc0a66e220de0e436907c1ce20-VFS-iphonesimulator/all-product-headers.yaml
+2026-12-25T23:11:53.2755570Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:53.2756620Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp-0a4017fc0a66e220de0e436907c1ce20-VFS-iphonesimulator/all-product-headers.yaml
+2026-12-25T23:11:53.2758420Z 
+2026-12-25T23:11:53.2759430Z CreateBuildDirectory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator
+2026-12-25T23:11:53.2760170Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:53.2761570Z     builtin-create-build-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator
+2026-12-25T23:11:53.2762090Z 
+2026-12-25T23:11:53.2762490Z CreateBuildDirectory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+2026-12-25T23:11:53.2763310Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:53.2764160Z     builtin-create-build-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+2026-12-25T23:11:53.2764690Z 
+2026-12-25T23:11:53.2768650Z CreateBuildDirectory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PackageFrameworks
+2026-12-25T23:11:53.2769650Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:53.2771880Z     builtin-create-build-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PackageFrameworks
+2026-12-25T23:11:53.2772530Z 
+2026-12-25T23:11:53.2773080Z CreateBuildDirectory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/ExplicitPrecompiledModules
+2026-12-25T23:11:53.2774210Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:53.2775070Z     builtin-create-build-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/ExplicitPrecompiledModules
+2026-12-25T23:11:53.2775870Z 
+2026-12-25T23:11:53.2776780Z CreateBuildDirectory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+2026-12-25T23:11:53.2777540Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:53.2778400Z     builtin-create-build-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+2026-12-25T23:11:53.2779000Z 
+2026-12-25T23:11:53.2779930Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/empty-StitchApp.plist (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2782280Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2783260Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/empty-StitchApp.plist
+2026-12-25T23:11:53.2785970Z 
+2026-12-25T23:11:53.2786880Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp.hmap (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2788020Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2789070Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp.hmap
+2026-12-25T23:11:53.2789720Z 
+2026-12-25T23:11:53.2791790Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp.DependencyStaticMetadataFileList (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2793880Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2798670Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp.DependencyStaticMetadataFileList
+2026-12-25T23:11:53.2801110Z 
+2026-12-25T23:11:53.2803850Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp.DependencyMetadataFileList (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2806610Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2807750Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp.DependencyMetadataFileList
+2026-12-25T23:11:53.2808690Z 
+2026-12-25T23:11:53.2812120Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-project-headers.hmap (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2813360Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2815670Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-project-headers.hmap
+2026-12-25T23:11:53.2816460Z 
+2026-12-25T23:11:53.2817520Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-own-target-headers.hmap (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2820220Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2821020Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-own-target-headers.hmap
+2026-12-25T23:11:53.2821700Z 
+2026-12-25T23:11:53.2822440Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-generated-files.hmap (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2823490Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2824360Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-generated-files.hmap
+2026-12-25T23:11:53.2825090Z 
+2026-12-25T23:11:53.2825860Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-all-target-headers.hmap (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2827690Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2960680Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-all-target-headers.hmap
+2026-12-25T23:11:53.2961470Z 
+2026-12-25T23:11:53.2962270Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-all-non-framework-target-headers.hmap (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2963270Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2964060Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-all-non-framework-target-headers.hmap
+2026-12-25T23:11:53.2964850Z 
+2026-12-25T23:11:53.2966170Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-DebugDylibPath-normal-x86_64.txt (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2967120Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2967910Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-DebugDylibPath-normal-x86_64.txt
+2026-12-25T23:11:53.2968640Z 
+2026-12-25T23:11:53.2969480Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-DebugDylibPath-normal-arm64.txt (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2970520Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2971340Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-DebugDylibPath-normal-arm64.txt
+2026-12-25T23:11:53.2972170Z 
+2026-12-25T23:11:53.2973060Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-DebugDylibInstallName-normal-x86_64.txt (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2974180Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2975010Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-DebugDylibInstallName-normal-x86_64.txt
+2026-12-25T23:11:53.2975680Z 
+2026-12-25T23:11:53.2976450Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-DebugDylibInstallName-normal-arm64.txt (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2977440Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2978620Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/StitchApp-DebugDylibInstallName-normal-arm64.txt
+2026-12-25T23:11:53.2979420Z 
+2026-12-25T23:11:53.2980250Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/x86_64/StitchApp_const_extract_protocols.json (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2981310Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2982470Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/x86_64/StitchApp_const_extract_protocols.json
+2026-12-25T23:11:53.2984240Z 
+2026-12-25T23:11:53.2985380Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/x86_64/StitchApp.SwiftFileList (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2986460Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2987290Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/x86_64/StitchApp.SwiftFileList
+2026-12-25T23:11:53.2987920Z 
+2026-12-25T23:11:53.2988770Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/x86_64/StitchApp.SwiftConstValuesFileList (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2990050Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2990870Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/x86_64/StitchApp.SwiftConstValuesFileList
+2026-12-25T23:11:53.2991610Z 
+2026-12-25T23:11:53.2992400Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/x86_64/StitchApp.LinkFileList (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2993380Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2994290Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/x86_64/StitchApp.LinkFileList
+2026-12-25T23:11:53.2994990Z 
+2026-12-25T23:11:53.2995840Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/x86_64/StitchApp-OutputFileMap.json (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.2996890Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.2997680Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/x86_64/StitchApp-OutputFileMap.json
+2026-12-25T23:11:53.2998570Z 
+2026-12-25T23:11:53.2999490Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/arm64/StitchApp_const_extract_protocols.json (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.3000740Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.3001790Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/arm64/StitchApp_const_extract_protocols.json
+2026-12-25T23:11:53.3002650Z 
+2026-12-25T23:11:53.3004570Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/arm64/StitchApp.SwiftFileList (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.3005840Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.3006830Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/arm64/StitchApp.SwiftFileList
+2026-12-25T23:11:53.3007970Z 
+2026-12-25T23:11:53.3008940Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/arm64/StitchApp.SwiftConstValuesFileList (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.3010140Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.3011030Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/arm64/StitchApp.SwiftConstValuesFileList
+2026-12-25T23:11:53.3011870Z 
+2026-12-25T23:11:53.3012910Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/arm64/StitchApp.LinkFileList (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.3013920Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.3014950Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/arm64/StitchApp.LinkFileList
+2026-12-25T23:11:53.3015600Z 
+2026-12-25T23:11:53.3016370Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/arm64/StitchApp-OutputFileMap.json (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.3017440Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.3018320Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/Objects-normal/arm64/StitchApp-OutputFileMap.json
+2026-12-25T23:11:53.3019060Z 
+2026-12-25T23:11:53.3019800Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/DerivedSources/Entitlements-Simulated.plist (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.3020860Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.3021610Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/StitchApp.build/Debug-iphonesimulator/StitchApp.build/DerivedSources/Entitlements-Simulated.plist
+2026-12-25T23:11:53.3022280Z 
+2026-12-25T23:11:53.3022940Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/SagaDize.modulemap (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3024020Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3024800Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/SagaDize.modulemap
+2026-12-25T23:11:53.3025430Z 
+2026-12-25T23:11:53.3026250Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/SagaDize.DependencyStaticMetadataFileList (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3027450Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3028320Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/SagaDize.DependencyStaticMetadataFileList
+2026-12-25T23:11:53.3028970Z 
+2026-12-25T23:11:53.3029740Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/SagaDize.DependencyMetadataFileList (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3031260Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3032130Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/SagaDize.DependencyMetadataFileList
+2026-12-25T23:11:53.3032770Z 
+2026-12-25T23:11:53.3033550Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize_const_extract_protocols.json (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3034610Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3035520Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize_const_extract_protocols.json
+2026-12-25T23:11:53.3036270Z 
+2026-12-25T23:11:53.3037250Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.SwiftFileList (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3038290Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3039190Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.SwiftFileList
+2026-12-25T23:11:53.3039890Z 
+2026-12-25T23:11:53.3040630Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.SwiftConstValuesFileList (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3041650Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3042590Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.SwiftConstValuesFileList
+2026-12-25T23:11:53.3043260Z 
+2026-12-25T23:11:53.3044030Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.LinkFileList (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3045080Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3045940Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.LinkFileList
+2026-12-25T23:11:53.3046640Z 
+2026-12-25T23:11:53.3047450Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize-OutputFileMap.json (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3048480Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3049320Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize-OutputFileMap.json
+2026-12-25T23:11:53.3050940Z 
+2026-12-25T23:11:53.3051880Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize_const_extract_protocols.json (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3052950Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3054220Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize_const_extract_protocols.json
+2026-12-25T23:11:53.3054890Z 
+2026-12-25T23:11:53.3055590Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.SwiftFileList (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3056590Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3057350Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.SwiftFileList
+2026-12-25T23:11:53.3057970Z 
+2026-12-25T23:11:53.3058960Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.SwiftConstValuesFileList (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3060070Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3060980Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.SwiftConstValuesFileList
+2026-12-25T23:11:53.3061760Z 
+2026-12-25T23:11:53.3062590Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.LinkFileList (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3063580Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3064440Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.LinkFileList
+2026-12-25T23:11:53.3065150Z 
+2026-12-25T23:11:53.3065930Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize-OutputFileMap.json (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3066940Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3067820Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize-OutputFileMap.json
+2026-12-25T23:11:53.3068540Z 
+2026-12-25T23:11:53.3069580Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/SagaDize.modulemap /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/SagaDize.modulemap (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:11:53.3071040Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:11:53.3073000Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/SagaDize.modulemap /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+2026-12-25T23:11:53.3074360Z 
+2026-12-25T23:11:53.3076740Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/PatternKit.modulemap (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3078600Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3079550Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/PatternKit.modulemap
+2026-12-25T23:11:53.3080160Z 
+2026-12-25T23:11:53.3081030Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/PatternKit.DependencyStaticMetadataFileList (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3082230Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3083190Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/PatternKit.DependencyStaticMetadataFileList
+2026-12-25T23:11:53.3084790Z 
+2026-12-25T23:11:53.3088690Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/PatternKit.DependencyMetadataFileList (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3091990Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3094170Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/PatternKit.DependencyMetadataFileList
+2026-12-25T23:11:53.3095910Z 
+2026-12-25T23:11:53.3098160Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit_const_extract_protocols.json (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3101180Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3103560Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit_const_extract_protocols.json
+2026-12-25T23:11:53.3105630Z 
+2026-12-25T23:11:53.3107830Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.SwiftFileList (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3111330Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3113510Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.SwiftFileList
+2026-12-25T23:11:53.3115290Z 
+2026-12-25T23:11:53.3117480Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.SwiftConstValuesFileList (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3120210Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3122420Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.SwiftConstValuesFileList
+2026-12-25T23:11:53.3124290Z 
+2026-12-25T23:11:53.3126940Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.LinkFileList (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3130790Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3133200Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.LinkFileList
+2026-12-25T23:11:53.3134950Z 
+2026-12-25T23:11:53.3137170Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit-OutputFileMap.json (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3140070Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3142320Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit-OutputFileMap.json
+2026-12-25T23:11:53.3144140Z 
+2026-12-25T23:11:53.3146990Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit_const_extract_protocols.json (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3149820Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3152300Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit_const_extract_protocols.json
+2026-12-25T23:11:53.3153050Z 
+2026-12-25T23:11:53.3153820Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.SwiftFileList (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3154950Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3155870Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.SwiftFileList
+2026-12-25T23:11:53.3156570Z 
+2026-12-25T23:11:53.3157360Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.SwiftConstValuesFileList (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3158490Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3159400Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.SwiftConstValuesFileList
+2026-12-25T23:11:53.3160110Z 
+2026-12-25T23:11:53.3161230Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.LinkFileList (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3162300Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3163250Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.LinkFileList
+2026-12-25T23:11:53.3163910Z 
+2026-12-25T23:11:53.3164680Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit-OutputFileMap.json (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3165710Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3167220Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit-OutputFileMap.json
+2026-12-25T23:11:53.3167960Z 
+2026-12-25T23:11:53.3169130Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/PatternKit.modulemap /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/PatternKit.modulemap (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3170560Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:11:53.3172320Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/PatternKit.modulemap /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+2026-12-25T23:11:53.3173570Z 
+2026-12-25T23:11:53.3174090Z MkDir /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/StitchApp.app (in target 'StitchApp' from project 'StitchApp')
+2026-12-25T23:11:53.3174810Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp
+2026-12-25T23:11:53.3175470Z     /bin/mkdir -p /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/StitchApp.app
+2026-12-25T23:11:53.3175930Z 
+2026-12-25T23:11:53.3176700Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/PDFPattern.modulemap (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3177700Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3178530Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/PDFPattern.modulemap
+2026-12-25T23:11:53.3179110Z 
+2026-12-25T23:11:53.3179870Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/PDFPattern.DependencyStaticMetadataFileList (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3180950Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3182100Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/PDFPattern.DependencyStaticMetadataFileList
+2026-12-25T23:11:53.3182800Z 
+2026-12-25T23:11:53.3183600Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/PDFPattern.DependencyMetadataFileList (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3184720Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3185610Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/PDFPattern.DependencyMetadataFileList
+2026-12-25T23:11:53.3186240Z 
+2026-12-25T23:11:53.3187060Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/x86_64/PDFPattern_const_extract_protocols.json (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3188250Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3189510Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/x86_64/PDFPattern_const_extract_protocols.json
+2026-12-25T23:11:53.3190390Z 
+2026-12-25T23:11:53.3191160Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/x86_64/PDFPattern.SwiftFileList (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3192400Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3193200Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/x86_64/PDFPattern.SwiftFileList
+2026-12-25T23:11:53.3193900Z 
+2026-12-25T23:11:53.3194920Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/x86_64/PDFPattern.SwiftConstValuesFileList (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3195940Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3196780Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/x86_64/PDFPattern.SwiftConstValuesFileList
+2026-12-25T23:11:53.3197470Z 
+2026-12-25T23:11:53.3198210Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/x86_64/PDFPattern.LinkFileList (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3199160Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3199950Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/x86_64/PDFPattern.LinkFileList
+2026-12-25T23:11:53.3200590Z 
+2026-12-25T23:11:53.3201440Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/x86_64/PDFPattern-OutputFileMap.json (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3202410Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3203270Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/x86_64/PDFPattern-OutputFileMap.json
+2026-12-25T23:11:53.3203980Z 
+2026-12-25T23:11:53.3204790Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/arm64/PDFPattern_const_extract_protocols.json (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3205820Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3206680Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/arm64/PDFPattern_const_extract_protocols.json
+2026-12-25T23:11:53.3207370Z 
+2026-12-25T23:11:53.3208110Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/arm64/PDFPattern.SwiftFileList (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3209090Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3210150Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/arm64/PDFPattern.SwiftFileList
+2026-12-25T23:11:53.3210800Z 
+2026-12-25T23:11:53.3213860Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/arm64/PDFPattern.SwiftConstValuesFileList (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3215080Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3215930Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/arm64/PDFPattern.SwiftConstValuesFileList
+2026-12-25T23:11:53.3216640Z 
+2026-12-25T23:11:53.3217830Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/arm64/PDFPattern.LinkFileList (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3218930Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3219760Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/arm64/PDFPattern.LinkFileList
+2026-12-25T23:11:53.3220430Z 
+2026-12-25T23:11:53.3221190Z WriteAuxiliaryFile /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/arm64/PDFPattern-OutputFileMap.json (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3222210Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3223060Z     write-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/Objects-normal/arm64/PDFPattern-OutputFileMap.json
+2026-12-25T23:11:53.3223720Z 
+2026-12-25T23:11:53.3224830Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/PDFPattern.modulemap /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/PDFPattern.modulemap (in target 'PDFPattern' from project 'PDFPattern')
+2026-12-25T23:11:53.3226170Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PDFPattern
+2026-12-25T23:11:53.3227590Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PDFPattern.build/Debug-iphonesimulator/PDFPattern.build/PDFPattern.modulemap /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+2026-12-25T23:11:53.3228860Z 
+2026-12-25T23:11:53.3229190Z SwiftDriver PatternKit normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:53.3229910Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:53.3245950Z     builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PatternKit -Onone @/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Session.modulevalidation -package-name patternkit -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit_const_extract_protocols.json -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit-Swift.h -working-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj -experimental-emit-module-separately -disable-cmo
+2026-12-25T23:11:54.8768450Z 
+2026-12-25T23:11:54.8769840Z SwiftDriver PatternKit normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:54.8771530Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:54.8795150Z     builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PatternKit -Onone @/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Session.modulevalidation -package-name patternkit -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit_const_extract_protocols.json -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit-Swift.h -working-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj -experimental-emit-module-separately -disable-cmo
+2026-12-25T23:11:54.8811000Z 
+2026-12-25T23:11:54.9000020Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_AvailabilityInternal-CVMCOVR6LU5WVUYH66M2EQC6J.pcm
+2026-12-25T23:11:54.9670110Z 
+2026-12-25T23:11:54.9778170Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_stdbool-CW3J8WB6FCXR4QZBR8WIQP0PQ.pcm
+2026-12-25T23:11:54.9897350Z 
+2026-12-25T23:11:55.0011450Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/SwiftShims-2Y4XR7A93J0B83J1BTICCHZH6.pcm
+2026-12-25T23:11:55.0114610Z 
+2026-12-25T23:11:55.0215770Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_float-AQDFAFA5J6F8V900ES4YFE8QD.pcm
+2026-12-25T23:11:55.0316990Z 
+2026-12-25T23:11:55.0418180Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/DeveloperToolsSupport-2AO3D700W09WOE53WCD5KH4V4.pcm
+2026-12-25T23:11:55.0520350Z 
+2026-12-25T23:11:55.0621860Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/DeveloperToolsSupport-847FLX3NH3TUP97W22B6UI32J.pcm
+2026-12-25T23:11:55.0749930Z 
+2026-12-25T23:11:55.0851920Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/ptrauth-5DSUGNLNG6C6I2P65J37CIZF0.pcm
+2026-12-25T23:11:55.0876700Z 
+2026-12-25T23:11:55.0989700Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_stddef-EPCX8TLDQ1H2YF8KS62AAM5PR.pcm
+2026-12-25T23:11:55.1096150Z 
+2026-12-25T23:11:55.1197650Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_SwiftConcurrencyShims-E0FBP5R5SHJD2KY23UDN4W5JF.pcm
+2026-12-25T23:11:55.1307460Z 
+2026-12-25T23:11:55.1428190Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_float-DA9YA3DD5BDXGD2YVIAIKGTGC.pcm
+2026-12-25T23:11:55.1529310Z 
+2026-12-25T23:11:55.1632160Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_stdarg-7FJ0AFZDZLPT5BMF369K0BS0Y.pcm
+2026-12-25T23:11:55.1748690Z 
+2026-12-25T23:11:55.1859180Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_AvailabilityInternal-A2PI8J517SHJGKELFZGV8JMRT.pcm
+2026-12-25T23:11:55.1962610Z 
+2026-12-25T23:11:55.2063780Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/ptrauth-7GARVI6DUE5OTFZ9KCV2A5SU9.pcm
+2026-12-25T23:11:55.2164870Z 
+2026-12-25T23:11:55.2266060Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_SwiftConcurrencyShims-11IQH1QN431OYEQFJLGQ77BC6.pcm
+2026-12-25T23:11:55.2367370Z 
+2026-12-25T23:11:55.2468490Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_stdbool-ETWI9C079OTX71CTP8T1ZXBUX.pcm
+2026-12-25T23:11:55.2576420Z 
+2026-12-25T23:11:55.2670110Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/ptrcheck-VXIRVCU0097RNL3DOWSHXAGK.pcm
+2026-12-25T23:11:55.2670870Z 
+2026-12-25T23:11:55.2671560Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_stdarg-59EGA066EHR7PXOF2YB4Q5BPL.pcm
+2026-12-25T23:11:55.2672310Z 
+2026-12-25T23:11:55.2672960Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_stddef-51P3EDREHKRTGUHR6L4R45810.pcm
+2026-12-25T23:11:55.2673760Z 
+2026-12-25T23:11:55.2674430Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/SwiftShims-ECSNUVL1ABBJ9OWYWJ1GY74YT.pcm
+2026-12-25T23:11:55.2675380Z 
+2026-12-25T23:11:55.2676650Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/ptrcheck-8VQY0Y06UJ8LAST82HK1JVJJB.pcm
+2026-12-25T23:11:55.2677650Z 
+2026-12-25T23:11:55.2678330Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_DarwinFoundation1-2IXX5NBLNFIL82B6NDO00KOMM.pcm
+2026-12-25T23:11:55.2786280Z 
+2026-12-25T23:11:55.2789820Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_DarwinFoundation1-87GZ9353OYJ0SNGPBDRMACNK6.pcm
+2026-12-25T23:11:55.3427190Z 
+2026-12-25T23:11:55.3541620Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_DarwinFoundation2-B7NWZK7PEH6E4KTVJ1LSLBOOZ.pcm
+2026-12-25T23:11:55.3954780Z 
+2026-12-25T23:11:55.4057760Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_limits-51EGGFI03PGLLIYZNVQ9JKDFD.pcm
+2026-12-25T23:11:55.4179790Z 
+2026-12-25T23:11:55.4291030Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_DarwinFoundation2-C80K948ZPCOQHA8IP40KASXAD.pcm
+2026-12-25T23:11:55.4615060Z 
+2026-12-25T23:11:55.4716280Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_limits-EEELZCWXIFDW6D1ZLY3SISFD.pcm
+2026-12-25T23:11:55.4851960Z 
+2026-12-25T23:11:55.4960940Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_stdint-1GCEQH064GI22RRBWTN44M4P0.pcm
+2026-12-25T23:11:55.5076620Z 
+2026-12-25T23:11:55.5078390Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/sys_types-1VBBP8ZF9YPUX0QXDI84IWP6D.pcm
+2026-12-25T23:11:55.5182610Z 
+2026-12-25T23:11:55.5291400Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_tgmath-7KDO31VV6FUSOQP9VX3KPXATG.pcm
+2026-12-25T23:11:55.5403130Z 
+2026-12-25T23:11:55.5505960Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_stdatomic-1RIVN74JRL5X9RO2VCPNIE5AO.pcm
+2026-12-25T23:11:55.5624160Z 
+2026-12-25T23:11:55.5732170Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_tgmath-EIXUJ7ILSJKXIL74M7Y2N2RU5.pcm
+2026-12-25T23:11:55.5840150Z 
+2026-12-25T23:11:55.5951680Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_DarwinFoundation3-AT60R1NIKO53AYT51O3U7QW4L.pcm
+2026-12-25T23:11:55.6053650Z 
+2026-12-25T23:11:55.6155140Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_stdint-1YKMU9DXDNCQT5YZA2689ALBY.pcm
+2026-12-25T23:11:55.6256870Z 
+2026-12-25T23:11:55.6358230Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/sys_types-1AEVGTCXCHSZCNXOD8JLXR1TZ.pcm
+2026-12-25T23:11:55.6460220Z 
+2026-12-25T23:11:55.6563440Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_intrinsics-BBNYSEAZZ0F1QUN2815MA3NRU.pcm
+2026-12-25T23:11:55.8729110Z 
+2026-12-25T23:11:55.8831880Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_DarwinFoundation3-2ZIEU0L0Y4YVQ8CVHMSHSWA0Y.pcm
+2026-12-25T23:11:55.8934110Z 
+2026-12-25T23:11:55.9037850Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_stdatomic-6N3CY6S7Y8BW5QOLNOVHW97JI.pcm
+2026-12-25T23:11:55.9135810Z 
+2026-12-25T23:11:55.9237600Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_intrinsics-485LCD0Y9VSSAZFSND7IP7QBC.pcm
+2026-12-25T23:11:56.1944100Z 
+2026-12-25T23:11:56.2046620Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_inttypes-6PO912XF8XZ34DJU4Z6P2N3ML.pcm
+2026-12-25T23:11:56.2148930Z 
+2026-12-25T23:11:56.2255330Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/_Builtin_inttypes-2OWKCTBBTT0NXUY6B4NZDPW2O.pcm
+2026-12-25T23:11:56.2437000Z 
+2026-12-25T23:11:56.2570360Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Darwin-504W2GZ5GOTS8OW83HUZ47VUS.pcm
+2026-12-25T23:11:56.2670820Z 
+2026-12-25T23:11:56.2775130Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Darwin-E1OP6Q9K2WYUCC7F36K49PQ9Y.pcm
+2026-12-25T23:11:56.2877500Z 
+2026-12-25T23:11:56.2981040Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/simd-DPOR2DI3CAED1U80VSRZCC48O.pcm
+2026-12-25T23:11:56.6344250Z 
+2026-12-25T23:11:56.6447480Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/ObjectiveC-6KIONDP2RXV51FFS86OC97TF0.pcm
+2026-12-25T23:11:56.6548700Z 
+2026-12-25T23:11:56.6650700Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/MachO-24RME15IPP9OYVLN88HC76PGR.pcm
+2026-12-25T23:11:56.6753540Z 
+2026-12-25T23:11:56.6866330Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/MachO-E9UI7NVFRNG04KBOTNSM5SMN4.pcm
+2026-12-25T23:11:56.6967470Z 
+2026-12-25T23:11:56.7068750Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/os_object-2UCD0933CLTUFV7UM3RBHFF7V.pcm
+2026-12-25T23:11:56.7170080Z 
+2026-12-25T23:11:56.7271390Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/simd-6UX0XUSC0GI0PK325JQ1VZKI5.pcm
+2026-12-25T23:11:56.7874620Z 
+2026-12-25T23:11:56.7975560Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/ObjectiveC-5495ZCYZNEE7WNA5RXSNQASEY.pcm
+2026-12-25T23:11:56.8076550Z 
+2026-12-25T23:11:56.8177860Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/os_workgroup-1W0AU9KXD6VYRVRFP93RLN8FS.pcm
+2026-12-25T23:11:56.8277880Z 
+2026-12-25T23:11:56.8412700Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/os_object-E6L5QJ1LD2JVH3D8JYB48OHSI.pcm
+2026-12-25T23:11:56.8517870Z 
+2026-12-25T23:11:56.8647760Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Dispatch-24I6UXZ55APU00Z5H8NZYRGRB.pcm
+2026-12-25T23:11:56.8748650Z 
+2026-12-25T23:11:56.8850290Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/os_workgroup-B14HLJS8Q5J48THPVIBNN8T80.pcm
+2026-12-25T23:11:56.8964380Z 
+2026-12-25T23:11:56.9065870Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Spatial-AT2GGEQREWKOZ92PJH7MAZIL1.pcm
+2026-12-25T23:11:56.9173000Z 
+2026-12-25T23:11:56.9280730Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreFoundation-B7OTF0C45BQ7PF711YCLUH8LN.pcm
+2026-12-25T23:11:56.9384570Z 
+2026-12-25T23:11:56.9485620Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/XPC-EZM63Y3WB9LBM1TN5VGUGBJ4M.pcm
+2026-12-25T23:11:56.9588240Z 
+2026-12-25T23:11:56.9689880Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Dispatch-D691JO5FNP8UKHLA91QJR5YGR.pcm
+2026-12-25T23:11:56.9791250Z 
+2026-12-25T23:11:56.9892720Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CFNetwork-7MWA7YJV62TI9493NU1O0YGAJ.pcm
+2026-12-25T23:11:56.9993690Z 
+2026-12-25T23:11:57.0095180Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreGraphics-53MGV0A665D6MDQZS3KKXT19L.pcm
+2026-12-25T23:11:57.0196330Z 
+2026-12-25T23:11:57.0297430Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/os-1BIVCB6RF2P5LRJBNHVXTFOFL.pcm
+2026-12-25T23:11:57.0398370Z 
+2026-12-25T23:11:57.0499610Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/XPC-84PXCDP3URPL0Y58N0MURAVW5.pcm
+2026-12-25T23:11:57.0601260Z 
+2026-12-25T23:11:57.0702970Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Spatial-E6YCFNEKBEHATQ30OVCJBD5FD.pcm
+2026-12-25T23:11:57.1122920Z 
+2026-12-25T23:11:57.1224200Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreFoundation-6RCZZTMR86EQFDQG6SRCDM8CX.pcm
+2026-12-25T23:11:57.1326470Z 
+2026-12-25T23:11:57.1438480Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreText-21ET9TUXYEYJ7NRDDQLQ3TOV0.pcm
+2026-12-25T23:11:57.1541200Z 
+2026-12-25T23:11:57.1642230Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/ImageIO-18PWTXD4M4C6I7ZSKCO8LE1X9.pcm
+2026-12-25T23:11:57.1743390Z 
+2026-12-25T23:11:57.1845940Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CFNetwork-8DAB81ROFWI6DD5JWKY4XYGFS.pcm
+2026-12-25T23:11:57.1948500Z 
+2026-12-25T23:11:57.2052030Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreGraphics-35LY2YRO5CBN5ETBIUCCW3044.pcm
+2026-12-25T23:11:57.2312670Z 
+2026-12-25T23:11:57.2414130Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Security-DUZ81OF85IESPUV6T6RBEHB6C.pcm
+2026-12-25T23:11:57.2616350Z 
+2026-12-25T23:11:57.2717710Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/os-D8N9NH937QGSNM5AUWM0P5ALI.pcm
+2026-12-25T23:11:57.2819010Z 
+2026-12-25T23:11:57.2920310Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Security-8ZBTY56JRMBM1UWMAH41KXS3E.pcm
+2026-12-25T23:11:57.3164700Z 
+2026-12-25T23:11:57.3265600Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/ImageIO-7JWP0AYN0FNE32QE2CD6AJGWO.pcm
+2026-12-25T23:11:57.3365400Z 
+2026-12-25T23:11:57.3478000Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreText-E04MI5POX6SAU4ZSNY5BPHVFN.pcm
+2026-12-25T23:11:57.3580050Z 
+2026-12-25T23:11:57.3683090Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Foundation-C0N0VIIG291OC63BEN9XIJBR4.pcm
+2026-12-25T23:11:57.6072560Z 
+2026-12-25T23:11:57.6077220Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Foundation-1ONTIMOH1846IPJGLHEZ4QBDB.pcm
+2026-12-25T23:11:57.6210380Z 
+2026-12-25T23:11:57.6338440Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/UserNotifications-5JMZN0BVKDCMMN436VM5UYNBA.pcm
+2026-12-25T23:11:57.6709360Z 
+2026-12-25T23:11:57.6710090Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/OpenGLES-534KCNVW6VDYN1MTPWTNG0EH.pcm
+2026-12-25T23:11:57.6881250Z 
+2026-12-25T23:11:57.6998390Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/UIUtilities-DOS6BH9HJI605S4O08UFHEQ4Q.pcm
+2026-12-25T23:11:57.7112040Z 
+2026-12-25T23:11:57.7232170Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/UniformTypeIdentifiers-78LL2SC166KGCWAJU6II8LOB5.pcm
+2026-12-25T23:11:57.7339190Z 
+2026-12-25T23:11:57.7359770Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/FileProvider-5EUZ7PE8STS679ZF52F9GF78X.pcm
+2026-12-25T23:11:57.7475310Z 
+2026-12-25T23:11:57.7577000Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/OpenGLES-3LDZIG80VXN4C0U9KI1BC8R05.pcm
+2026-12-25T23:11:57.7627950Z 
+2026-12-25T23:11:57.7759250Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/IOSurface-17U0HWXQSJYV0Q8KC2OOLCYPG.pcm
+2026-12-25T23:11:57.7837390Z 
+2026-12-25T23:11:57.7927080Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Accessibility-65EB134KRFONBG2X5C4LJ0XJC.pcm
+2026-12-25T23:11:57.8028220Z 
+2026-12-25T23:11:57.8134960Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/IOSurface-8GR39SEQBJ1E2H3L1R6GOSLTG.pcm
+2026-12-25T23:11:57.8150520Z 
+2026-12-25T23:11:57.8269640Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/OSLog-EVBU4IK36X5UCF6LQ5L4IPFV3.pcm
+2026-12-25T23:11:57.8402820Z 
+2026-12-25T23:11:57.8528970Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreData-3KLMALEEI89EFOXQ8YISKKOXA.pcm
+2026-12-25T23:11:57.8906280Z 
+2026-12-25T23:11:57.9049690Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/UIUtilities-AD3G2DY612YHFWPI97DYJ2515.pcm
+2026-12-25T23:11:57.9177950Z 
+2026-12-25T23:11:57.9279900Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Metal-51ZZ3PGQFA7R4AHPCPUT5W05S.pcm
+2026-12-25T23:11:58.0276460Z 
+2026-12-25T23:11:58.0356570Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Symbols-2JOSFSR7WSLOGL3B587JKB2SB.pcm
+2026-12-25T23:11:58.0412140Z 
+2026-12-25T23:11:58.0514730Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/DataDetection-9HYO33TEWIMJOEWF36V89932S.pcm
+2026-12-25T23:11:58.0617420Z 
+2026-12-25T23:11:58.0720260Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/UserNotifications-3WNGO451RKR8ZJ50248UZJEVT.pcm
+2026-12-25T23:11:58.0822300Z 
+2026-12-25T23:11:58.0871400Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreTransferable-USX1O41IL2GSCEYT5H8UBZOR.pcm
+2026-12-25T23:11:58.0975140Z 
+2026-12-25T23:11:58.1080860Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/DataDetection-3PDMTP37LFO6IY23MMJTPO3QU.pcm
+2026-12-25T23:11:58.1107480Z 
+2026-12-25T23:11:58.1232390Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreData-2BQB6J1YZ2FC0MS17OI08IBKF.pcm
+2026-12-25T23:11:58.1622940Z 
+2026-12-25T23:11:58.1731390Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreVideo-7EW491XK4JTGWMFQYZW8U89V0.pcm
+2026-12-25T23:11:58.1840700Z 
+2026-12-25T23:11:58.1947020Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/UniformTypeIdentifiers-ELVMES2CPUIPWZ3LDA936WY6N.pcm
+2026-12-25T23:11:58.2057180Z 
+2026-12-25T23:11:58.2160370Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreTransferable-BKRCRVHVHWIVT2GFJOJ69NXJY.pcm
+2026-12-25T23:11:58.2266510Z 
+2026-12-25T23:11:58.2369160Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreImage-6FQ3WDHFE990FFDDKPIAV8PXF.pcm
+2026-12-25T23:11:58.2670750Z 
+2026-12-25T23:11:58.2795980Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Symbols-A1BAHQUS5HVEO1QV1IA3M9YF7.pcm
+2026-12-25T23:11:58.2915120Z 
+2026-12-25T23:11:58.3029350Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/QuartzCore-D4ILLZ0HJ37W3CD59UDLDCTB.pcm
+2026-12-25T23:11:58.3062900Z 
+2026-12-25T23:11:58.3179040Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Accessibility-9NZ51STKNH8WJF3D826G0J8M7.pcm
+2026-12-25T23:11:58.3299300Z 
+2026-12-25T23:11:58.3410500Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Metal-35UWPKO0SENZ6CSW5AKL1VHIG.pcm
+2026-12-25T23:11:58.3975940Z 
+2026-12-25T23:11:58.4087560Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/OSLog-73K1SGI2FP776TVWNQJCBKSPY.pcm
+2026-12-25T23:11:58.4088120Z 
+2026-12-25T23:11:58.4088570Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/SwiftUICore-E7H9GKCWD2YJEYAR7CU7CFC7P.pcm
+2026-12-25T23:11:58.4089120Z 
+2026-12-25T23:11:58.4089550Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/UIKit-EUPKSA28QQOMQPJQUA73ROSYP.pcm
+2026-12-25T23:11:58.8981040Z 
+2026-12-25T23:11:58.8988490Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/FileProvider-WS91ENN71BVETLIVH7376DZL.pcm
+2026-12-25T23:11:58.8995000Z 
+2026-12-25T23:11:58.8996540Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreVideo-20LDDWFUMJ7EZ3LUC6DD94Z0N.pcm
+2026-12-25T23:11:58.9014540Z 
+2026-12-25T23:11:58.9015340Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CoreImage-5VG1A0WTP34VWAEFFM916QW6S.pcm
+2026-12-25T23:11:58.9115990Z 
+2026-12-25T23:11:58.9159400Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/QuartzCore-294LPYMBQ2OQ4JIN8SU6YW4KP.pcm
+2026-12-25T23:11:58.9180480Z 
+2026-12-25T23:11:58.9209160Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/SwiftUICore-CL4Y1J9EUSMGJ5SOM06R3F8B7.pcm
+2026-12-25T23:11:58.9231680Z 
+2026-12-25T23:11:58.9234460Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/UIKit-9OCHKC5R6UPJQX34456M1078V.pcm
+2026-12-25T23:11:59.3082110Z 
+2026-12-25T23:11:59.3110140Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/SwiftUI-E7GMG7HWEVQ6TQ3VX9ZWFZZGI.pcm
+2026-12-25T23:11:59.3111000Z 
+2026-12-25T23:11:59.3111380Z SwiftEmitModule normal x86_64 Emitting\ module\ for\ PatternKit (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:59.3112320Z SwiftCompile normal x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit/Sources/PatternKit/PatternKit.swift (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:59.3113220Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:59.3113650Z     
+2026-12-25T23:11:59.3114350Z /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit/Sources/PatternKit/PatternKit.swift:130:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+2026-12-25T23:11:59.3115210Z     public func overallFraction(with tracker: ProgressTracker) -> Double {
+2026-12-25T23:11:59.3115600Z     ^~~~~~~
+2026-12-25T23:11:59.3115830Z     
+2026-12-25T23:11:59.3116000Z 
+2026-12-25T23:11:59.3116700Z SwiftCompile normal x86_64 Compiling\ PatternKit.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit/Sources/PatternKit/PatternKit.swift (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:59.3117890Z SwiftCompile normal x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit/Sources/PatternKit/PatternKit.swift (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:11:59.3118700Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:11:59.3119110Z     
+2026-12-25T23:12:03.7224070Z 
+2026-12-25T23:12:03.7232560Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/SwiftUI-DH2EURCW4M05RENSTGALHD4BQ.pcm
+2026-12-25T23:12:03.7335110Z 
+2026-12-25T23:12:03.7339110Z SwiftDriverJobDiscovery normal x86_64 Emitting module for PatternKit (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7339940Z 
+2026-12-25T23:12:03.7340480Z SwiftDriver\ Compilation\ Requirements PatternKit normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7341390Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.7560100Z     builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PatternKit -Onone @/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Session.modulevalidation -package-name patternkit -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit_const_extract_protocols.json -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit-Swift.h -working-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj -experimental-emit-module-separately -disable-cmo
+2026-12-25T23:12:03.7580040Z 
+2026-12-25T23:12:03.7581300Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.swiftmodule (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7582790Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:12:03.7584790Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.swiftmodule /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+2026-12-25T23:12:03.7586290Z 
+2026-12-25T23:12:03.7587570Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.swiftdoc (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7588990Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:12:03.7590700Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.swiftdoc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+2026-12-25T23:12:03.7592220Z 
+2026-12-25T23:12:03.7593380Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.abi.json (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7594850Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:12:03.7596820Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.abi.json /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/x86_64-apple-ios-simulator.abi.json
+2026-12-25T23:12:03.7598320Z 
+2026-12-25T23:12:03.7599830Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.swiftsourceinfo (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7601850Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:12:03.7603670Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit.swiftsourceinfo /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+2026-12-25T23:12:03.7605470Z 
+2026-12-25T23:12:03.7605850Z SwiftEmitModule normal arm64 Emitting\ module\ for\ PatternKit (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7606250Z 
+2026-12-25T23:12:03.7606880Z SwiftCompile normal arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit/Sources/PatternKit/PatternKit.swift (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7607840Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.7608230Z     
+2026-12-25T23:12:03.7609220Z /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit/Sources/PatternKit/PatternKit.swift:130:5: warning: 'public' modifier is redundant for instance method declared in a public extension
+2026-12-25T23:12:03.7610120Z     public func overallFraction(with tracker: ProgressTracker) -> Double {
+2026-12-25T23:12:03.7610490Z     ^~~~~~~
+2026-12-25T23:12:03.7610630Z     
+2026-12-25T23:12:03.7610730Z 
+2026-12-25T23:12:03.7611400Z SwiftCompile normal arm64 Compiling\ PatternKit.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit/Sources/PatternKit/PatternKit.swift (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7612510Z SwiftCompile normal arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit/Sources/PatternKit/PatternKit.swift (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7613280Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.7613690Z     
+2026-12-25T23:12:03.7613890Z 
+2026-12-25T23:12:03.7614240Z SwiftDriverJobDiscovery normal arm64 Emitting module for PatternKit (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7614730Z 
+2026-12-25T23:12:03.7615220Z SwiftDriver\ Compilation\ Requirements PatternKit normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7615910Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.7633290Z     builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PatternKit -Onone @/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Session.modulevalidation -package-name patternkit -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit_const_extract_protocols.json -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit-Swift.h -working-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj -experimental-emit-module-separately -disable-cmo
+2026-12-25T23:12:03.7649500Z 
+2026-12-25T23:12:03.7651500Z SwiftMergeGeneratedHeaders /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/PatternKit-Swift.h /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit-Swift.h /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit-Swift.h (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7654040Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:12:03.7656220Z     builtin-swiftHeaderTool -arch arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit-Swift.h -arch x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/x86_64/PatternKit-Swift.h -o /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/PatternKit-Swift.h
+2026-12-25T23:12:03.7707000Z 
+2026-12-25T23:12:03.7708420Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.swiftmodule (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7715560Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:12:03.7721170Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.swiftmodule /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+2026-12-25T23:12:03.7724720Z 
+2026-12-25T23:12:03.7728140Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.swiftdoc (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7732000Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:12:03.7736380Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.swiftdoc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+2026-12-25T23:12:03.7740260Z 
+2026-12-25T23:12:03.7743450Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.abi.json (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7747590Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:12:03.7752810Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.abi.json /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/arm64-apple-ios-simulator.abi.json
+2026-12-25T23:12:03.7756770Z 
+2026-12-25T23:12:03.7760270Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.swiftsourceinfo (in target 'PatternKit' from project 'PatternKit')
+2026-12-25T23:12:03.7762540Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/PatternKit
+2026-12-25T23:12:03.7764520Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/PatternKit.build/Debug-iphonesimulator/PatternKit.build/Objects-normal/arm64/PatternKit.swiftsourceinfo /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PatternKit.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+2026-12-25T23:12:03.7766190Z 
+2026-12-25T23:12:03.7766550Z SwiftDriver SagaDize normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.7767200Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.7784760Z     builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SagaDize -Onone @/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Session.modulevalidation -package-name sagadize -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize_const_extract_protocols.json -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize-Swift.h -working-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj -experimental-emit-module-separately -disable-cmo
+2026-12-25T23:12:03.7807300Z 
+2026-12-25T23:12:03.7808190Z SwiftDriver SagaDize normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.7809960Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.7852870Z     builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SagaDize -Onone @/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Session.modulevalidation -package-name sagadize -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize_const_extract_protocols.json -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize-Swift.h -working-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj -experimental-emit-module-separately -disable-cmo
+2026-12-25T23:12:03.7893290Z 
+2026-12-25T23:12:03.7894070Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CommonCrypto-52BBD4BDKBOD8TZF608CND1V2.pcm
+2026-12-25T23:12:03.7895760Z 
+2026-12-25T23:12:03.7896480Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/CommonCrypto-BP64V8SN2XDYOBHOPETP24CQS.pcm
+2026-12-25T23:12:03.7897130Z 
+2026-12-25T23:12:03.7897750Z SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Compression-B96T5X0G5OUPS11V45MUHHZ8G.pcm
+2026-12-25T23:12:03.7898380Z 
+2026-12-25T23:12:03.7900510Z SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Compression-7HHE4D3VJIP5SJZSS5RF8PX72.pcm
+2026-12-25T23:12:03.7901130Z 
+2026-12-25T23:12:03.7901510Z SwiftEmitModule normal arm64 Emitting\ module\ for\ SagaDize (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.7901910Z 
+2026-12-25T23:12:03.7902120Z EmitSwiftModule normal arm64 (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.7902690Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.7905470Z     
+2026-12-25T23:12:03.7906230Z /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/DizeParser.swift:26:17: warning: immutable value 'rawSize' was never used; consider removing it
+2026-12-25T23:12:03.7907770Z             let rawSize: Int
+2026-12-25T23:12:03.7907980Z                 ^
+2026-12-25T23:12:03.7908100Z 
+2026-12-25T23:12:03.7908350Z SwiftEmitModule normal x86_64 Emitting\ module\ for\ SagaDize (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.7908790Z 
+2026-12-25T23:12:03.7908990Z EmitSwiftModule normal x86_64 (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.7909450Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.7911190Z     
+2026-12-25T23:12:03.7911780Z /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/DizeParser.swift:26:17: warning: immutable value 'rawSize' was never used; consider removing it
+2026-12-25T23:12:03.7912380Z             let rawSize: Int
+2026-12-25T23:12:03.7912560Z                 ^
+2026-12-25T23:12:03.7912680Z 
+2026-12-25T23:12:03.7913030Z SwiftDriverJobDiscovery normal arm64 Emitting module for SagaDize (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.7913400Z 
+2026-12-25T23:12:03.7914020Z SwiftDriver\ Compilation\ Requirements SagaDize normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.7914760Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.7938250Z     builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SagaDize -Onone @/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Session.modulevalidation -package-name sagadize -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize_const_extract_protocols.json -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize-Swift.h -working-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj -experimental-emit-module-separately -disable-cmo
+2026-12-25T23:12:03.7963270Z 
+2026-12-25T23:12:03.7963620Z SwiftDriverJobDiscovery normal x86_64 Emitting module for SagaDize (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.7964000Z 
+2026-12-25T23:12:03.7964380Z SwiftDriver\ Compilation\ Requirements SagaDize normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.7971870Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.7988990Z     builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SagaDize -Onone @/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Session.modulevalidation -package-name sagadize -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize_const_extract_protocols.json -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize-Swift.h -working-directory /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj -experimental-emit-module-separately -disable-cmo
+2026-12-25T23:12:03.8005460Z 
+2026-12-25T23:12:03.8006910Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.swiftmodule (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8008410Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:12:03.8010090Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.swiftmodule /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+2026-12-25T23:12:03.8012680Z 
+2026-12-25T23:12:03.8014470Z SwiftMergeGeneratedHeaders /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/SagaDize-Swift.h /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize-Swift.h /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize-Swift.h (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8016600Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:12:03.8018690Z     builtin-swiftHeaderTool -arch arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize-Swift.h -arch x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize-Swift.h -o /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/SagaDize-Swift.h
+2026-12-25T23:12:03.8023110Z 
+2026-12-25T23:12:03.8026380Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.swiftmodule (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8038250Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:12:03.8042610Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.swiftmodule /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+2026-12-25T23:12:03.8046480Z 
+2026-12-25T23:12:03.8049970Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.swiftdoc (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8054510Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:12:03.8058860Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.swiftdoc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+2026-12-25T23:12:03.8067210Z 
+2026-12-25T23:12:03.8070250Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.abi.json (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8074840Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:12:03.8078940Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.abi.json /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/x86_64-apple-ios-simulator.abi.json
+2026-12-25T23:12:03.8082810Z 
+2026-12-25T23:12:03.8085850Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.swiftdoc (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8089570Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:12:03.8094100Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.swiftdoc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+2026-12-25T23:12:03.8097950Z 
+2026-12-25T23:12:03.8101130Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.abi.json (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8104870Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:12:03.8126660Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.abi.json /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/arm64-apple-ios-simulator.abi.json
+2026-12-25T23:12:03.8130570Z 
+2026-12-25T23:12:03.8134080Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.swiftsourceinfo (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8139160Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:12:03.8141030Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/x86_64/SagaDize.swiftsourceinfo /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+2026-12-25T23:12:03.8199240Z 
+2026-12-25T23:12:03.8200580Z Copy /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.swiftsourceinfo (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8202690Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize
+2026-12-25T23:12:03.8204460Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.swiftsourceinfo /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/SagaDize.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+2026-12-25T23:12:03.8205960Z 
+2026-12-25T23:12:03.8208140Z SwiftCompile normal x86_64 Compiling\ Errors.swift,\ PatternMapping.swift,\ SagaDize.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/Errors.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/PatternMapping.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/SagaDize.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8209680Z 
+2026-12-25T23:12:03.8236550Z SwiftCompile normal x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/Errors.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8238620Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.8239440Z     
+2026-12-25T23:12:03.8239650Z 
+2026-12-25T23:12:03.8240910Z SwiftCompile normal x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/PatternMapping.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8244070Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.8245000Z     
+2026-12-25T23:12:03.8245230Z 
+2026-12-25T23:12:03.8246540Z SwiftCompile normal x86_64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/SagaDize.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8248530Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.8249830Z     
+2026-12-25T23:12:03.8250050Z 
+2026-12-25T23:12:03.8253500Z SwiftCompile normal arm64 Compiling\ Errors.swift,\ PatternMapping.swift,\ SagaDize.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/Errors.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/PatternMapping.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/SagaDize.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8258760Z 
+2026-12-25T23:12:03.8260070Z SwiftCompile normal arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/Errors.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8262050Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.8262940Z     
+2026-12-25T23:12:03.8263140Z 
+2026-12-25T23:12:03.8264490Z SwiftCompile normal arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/PatternMapping.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8266540Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.8269070Z     
+2026-12-25T23:12:03.8269330Z 
+2026-12-25T23:12:03.8270560Z SwiftCompile normal arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/SagaDize.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8272630Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.8273550Z     
+2026-12-25T23:12:03.8273780Z 
+2026-12-25T23:12:03.8274870Z SwiftDriverJobDiscovery normal x86_64 Compiling Errors.swift, PatternMapping.swift, SagaDize.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8279310Z 
+2026-12-25T23:12:03.8285210Z SwiftDriverJobDiscovery normal arm64 Compiling Errors.swift, PatternMapping.swift, SagaDize.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8285780Z 
+2026-12-25T23:12:03.8287130Z SwiftCompile normal arm64 Compiling\ SagaParser.swift,\ XpubXML.swift,\ ZipReader.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/SagaParser.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/XpubXML.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/ZipReader.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8288680Z Failed frontend command:
+2026-12-25T23:12:03.8331970Z /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/AES.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/ByteReader.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/DizeParser.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/Errors.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/PatternMapping.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/SagaDize.swift -primary-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/SagaParser.swift -primary-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/XpubXML.swift -primary-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/ZipReader.swift -supplementary-output-file-map /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/supplementaryOutputs-3 -target arm64-apple-ios17.0-simulator -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize-dependencies-1.json -debug-module-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize.swiftmodule -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -I /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 5 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -const-gather-protocols-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaDize_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/swift-overrides.hmap -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name SagaDize -package-name sagadize -frontend-parseable-output -disable-clang-spi -clang-target arm64-apple-ios26.5-simulator -target-sdk-version 26.5 -target-sdk-name iphonesimulator26.5 -in-process-plugin-server-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -o /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaParser.o -o /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/XpubXML.o -o /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Build/Intermediates.noindex/SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/ZipReader.o -index-unit-output-path /SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/SagaParser.o -index-unit-output-path /SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/XpubXML.o -index-unit-output-path /SagaDize.build/Debug-iphonesimulator/SagaDize.build/Objects-normal/arm64/ZipReader.o -index-store-path /Users/runner/work/cross-stitch/cross-stitch/StitchApp/build-sim/Index.noindex/DataStore -index-system-modules
+2026-12-25T23:12:03.8379740Z 
+2026-12-25T23:12:03.8381680Z SwiftCompile normal arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/SagaParser.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8383710Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.8384620Z     
+2026-12-25T23:12:03.8384830Z 
+2026-12-25T23:12:03.8386090Z SwiftCompile normal arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/XpubXML.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8388110Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.8388980Z     
+2026-12-25T23:12:03.8391840Z /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/XpubXML.swift:50:22: error: 'NSXMLParser' has been renamed to 'XMLParser'
+2026-12-25T23:12:03.8393380Z         let parser = NSXMLParser(data: data)
+2026-12-25T23:12:03.8393980Z                      ^~~~~~~~~~~
+2026-12-25T23:12:03.8394460Z                      XMLParser
+2026-12-25T23:12:03.8396650Z /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSXMLParser.h:21:12: note: 'NSXMLParser' was obsoleted in Swift 3
+2026-12-25T23:12:03.8399570Z @interface NSXMLParser : NSObject
+2026-12-25T23:12:03.8400100Z            ^
+2026-12-25T23:12:03.8400460Z 
+2026-12-25T23:12:03.8401660Z SwiftCompile normal arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/ZipReader.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8403590Z     cd /Users/runner/work/cross-stitch/cross-stitch/StitchApp/StitchApp.xcodeproj
+2026-12-25T23:12:03.8404450Z     
+2026-12-25T23:12:03.8405770Z /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/ZipReader.swift:107:59: error: cannot find type 'CompressionStatus' in scope
+2026-12-25T23:12:03.8408140Z             let status = input.withUnsafeBytes { rawIn -> CompressionStatus in
+2026-12-25T23:12:03.8409070Z                                                           ^~~~~~~~~~~~~~~~~
+2026-12-25T23:12:03.8410690Z /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/ZipReader.swift:108:59: error: cannot find type 'CompressionStatus' in scope
+2026-12-25T23:12:03.8412440Z                 output.withUnsafeMutableBytes { rawOut -> CompressionStatus in
+2026-12-25T23:12:03.8413310Z                                                           ^~~~~~~~~~~~~~~~~
+2026-12-25T23:12:03.8413800Z 
+2026-12-25T23:12:03.8418130Z SwiftCompile normal x86_64 Compiling\ AES.swift,\ ByteReader.swift,\ DizeParser.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/AES.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/ByteReader.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/DizeParser.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8421700Z 
+2026-12-25T23:12:03.8422010Z ** BUILD FAILED **
+2026-12-25T23:12:03.8422270Z 
+2026-12-25T23:12:03.8422280Z 
+2026-12-25T23:12:03.8422500Z The following build commands failed:
+2026-12-25T23:12:03.8425710Z 	SwiftCompile normal arm64 Compiling\ SagaParser.swift,\ XpubXML.swift,\ ZipReader.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/SagaParser.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/XpubXML.swift /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/ZipReader.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8428460Z 	SwiftCompile normal arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/XpubXML.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8429590Z 	SwiftCompile normal arm64 /Users/runner/work/cross-stitch/cross-stitch/StitchApp/SagaDize/Sources/SagaDize/ZipReader.swift (in target 'SagaDize' from project 'SagaDize')
+2026-12-25T23:12:03.8430390Z 	Building project StitchApp with scheme StitchApp and configuration Debug
+2026-12-25T23:12:03.8430690Z (4 failures)
+2026-12-25T23:12:03.8698930Z ##[error]Process completed with exit code 65.
+2026-12-25T23:12:03.8991380Z Post job cleanup.
+2026-12-25T23:12:04.3167390Z [command]/opt/homebrew/bin/git version
+2026-12-25T23:12:04.3550830Z git version 2.56.1
+2026-12-25T23:12:04.3575160Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/e8c5acea-53dc-4377-a52d-5aa9afd69332/.gitconfig'
+2026-12-25T23:12:04.3584530Z Temporarily overriding HOME='/Users/runner/work/_temp/e8c5acea-53dc-4377-a52d-5aa9afd69332' before making global git config changes
+2026-12-25T23:12:04.3585520Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T23:12:04.3588370Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/cross-stitch/cross-stitch
+2026-12-25T23:12:04.4074370Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T23:12:04.4120800Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T23:12:04.6569370Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T23:12:04.6667850Z http.https://github.com/.extraheader
+2026-12-25T23:12:04.6684380Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T23:12:04.6792220Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T23:12:04.8226620Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T23:12:04.8317570Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T23:12:04.9852100Z Cleaning up orphan processes
+2026-12-25T23:12:05.4175870Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

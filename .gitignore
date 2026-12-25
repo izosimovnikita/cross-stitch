@@ -31,3 +31,4 @@ marg/
 # временные скриншоты/дамп-логи
 joblog.txt
 simulator-screenshot.zip
+".token_cache"  
