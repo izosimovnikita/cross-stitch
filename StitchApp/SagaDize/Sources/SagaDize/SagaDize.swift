@@ -15,6 +15,20 @@ public struct SagaDizeResult {
     public var filledCells: Int { cells.filter { $0 != nil }.count }
 }
 
+/// Детерминированный UUID из строки (два FNV-1a хеша → 32 hex-символа).
+/// Используется вместо UUID(), чтобы повторный импорт одного и того же файла
+/// сохранял прогресс по существующему паттерну.
+func deterministicUUID(_ seed: String) -> UUID {
+    var h1: UInt64 = 0xcbf29ce484222325
+    var h2: UInt64 = 0x84222325cbf29ce4
+    for b in seed.utf8 {
+        h1 = (h1 ^ UInt64(b)) &* 0x100000001b3
+        h2 = (h2 ^ (UInt64(b) &+ 0x5a)) &* 0x100000001b3
+    }
+    let hex = String(format: "%016lx%016lx", h1, h2)
+    return UUID(uuidString: hex) ?? UUID()
+}
+
 public enum SagaDize {
     /// Разбирает данные .saga или .dize и возвращает Pattern + статистику.
     public static func parse(data: Data, fileExtension: String?, name: String?) throws -> SagaDizeResult {
@@ -40,12 +54,12 @@ public enum SagaDize {
     public static func makePattern(data: Data, fileExtension: String?, name: String?) throws -> (pattern: Pattern, result: SagaDizeResult) {
         let result = try parse(data: data, fileExtension: fileExtension, name: name)
         let patternName = name ?? "Без названия"
-        // Детерминированный UUID из имени/размера — тем же алгоритмом, что в PatternKit.
-        let seed = Data("\(patternName)|\(result.w)x\(result.h)|\(result.stitchCount)".utf8)
-        let id = UUID(md5: seed)
-        let pattern = SagaDize.makePattern(id: id, name: patternName,
-                                  w: result.w, h: result.h,
-                                  palette: result.palette, cells: result.cells)
+        // Детерминированный UUID из имени/размера: повторный импорт того же
+        // файла даёт тот же id, поэтому прогресс сохраняется.
+        let id = deterministicUUID("\(patternName)|\(result.w)x\(result.h)|\(result.stitchCount)")
+        let pattern = buildPattern(id: id, name: patternName,
+                                                 w: result.w, h: result.h,
+                                                 palette: result.palette, cells: result.cells)
         return (pattern, result)
     }
 }

@@ -11,7 +11,7 @@ func normalizeHex(_ raw: String) -> String {
 }
 
 /// Маппинг результата парсинга в общий для приложения Pattern.
-func makePattern(id: UUID, name: String, w: Int, h: Int,
-                 palette: [StitchColor], cells: [Int?]) -> Pattern {
+func buildPattern(id: UUID, name: String, w: Int, h: Int,
+                  palette: [StitchColor], cells: [Int?]) -> Pattern {
     Pattern(id: id, name: name, width: w, height: h, colors: palette, cells: cells)
 }
