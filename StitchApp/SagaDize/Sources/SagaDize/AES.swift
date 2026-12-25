@@ -11,10 +11,10 @@ enum AES {
 
         var out = Data(count: data.count + 16)
         var moved = 0
-        let status: CCryptStatus = key.withUnsafeBytes { keyBuf -> CCryptStatus in
-            iv.withUnsafeBytes { ivBuf -> CCryptStatus in
-                data.withUnsafeBytes { inBuf -> CCryptStatus in
-                    out.withUnsafeMutableBytes { outBuf -> CCryptStatus in
+        let status: CCCryptorStatus = key.withUnsafeBytes { keyBuf -> CCCryptorStatus in
+            iv.withUnsafeBytes { ivBuf -> CCCryptorStatus in
+                data.withUnsafeBytes { inBuf -> CCCryptorStatus in
+                    out.withUnsafeMutableBytes { outBuf -> CCCryptorStatus in
                         CCCrypt(
                             CCOperation(kCCDecrypt),
                             CCAlgorithm(kCCAlgorithmAES),
