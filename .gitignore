@@ -13,11 +13,17 @@ StitchApp/StitchApp.xcodeproj/
 
 # macOS
 .DS_Store
-"run_logs.zip"  
-"sim_log.txt"  
+run_logs.zip
+sim_log.txt
 
 # локальные скрипты с токенами
 poll_ci.py
+gitcred.txt
+.token_cache
+fetchjob*.py
+getlog.py
+fetch_log*.py
+watch_run.py
 
 # исследовательские артефакты (скрипты, дамп-файлы, картинки)
 *.npy
@@ -31,4 +37,10 @@ marg/
 # временные скриншоты/дамп-логи
 joblog.txt
 simulator-screenshot.zip
-".token_cache"  
+
+# скачанные логи CI-джоб и временные дампы
+job_*.log
+build*.log
+ci_*.log
+sim_*.log
+tmp_*.bin

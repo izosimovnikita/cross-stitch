@@ -15,7 +15,7 @@ public struct SagaDizeResult {
     public var filledCells: Int { cells.filter { $0 != nil }.count }
 }
 
-/// Детерминированный UUID из строки (два FNV-1a хеша → 32 hex-символа).
+/// Детерминированный UUID из строки (два FNV-1a хеша → 16 байт).
 /// Используется вместо UUID(), чтобы повторный импорт одного и того же файла
 /// сохранял прогресс по существующему паттерну.
 func deterministicUUID(_ seed: String) -> UUID {
@@ -25,8 +25,15 @@ func deterministicUUID(_ seed: String) -> UUID {
         h1 = (h1 ^ UInt64(b)) &* 0x100000001b3
         h2 = (h2 ^ (UInt64(b) &+ 0x5a)) &* 0x100000001b3
     }
-    let hex = String(format: "%016lx%016lx", h1, h2)
-    return UUID(uuidString: hex) ?? UUID()
+    // ВАЖНО: UUID(uuidString:) принимает только строку с дефисами; 32 hex-символа
+    // без дефисов дают nil, и старый код тихо подставлял случайный UUID()
+    // (прогресс не сохранялся). Собираем UUID прямо из байтов хеша.
+    var bytes = uuid_t()
+    withUnsafeMutableBytes(of: &bytes) { buf in
+        buf.storeBytes(of: h1.bigEndian, toByteOffset: 0, as: UInt64.self)
+        buf.storeBytes(of: h2.bigEndian, toByteOffset: 8, as: UInt64.self)
+    }
+    return UUID(uuid: bytes)
 }
 
 public enum SagaDize {

@@ -20,10 +20,13 @@ public enum DizeParser {
         var knots: [(x: Int, y: Int, thread: Int16)] = []
         var backCount = 0
 
+        var blockIndex = 0
         while !r.isAtEnd {
+            let blockStart = r.index
+            do {
             let tag = try r.ascii(4)
             _ = try r.u16()
-            _ = Int(try r.u32())   // rawSize (распакованный размер)
+            let rawSize = Int(try r.u32())   // rawSize (распакованный размер)
             let stored = Int(try r.u32())
             let raw = try r.skipAndTake(stored)
 
@@ -31,6 +34,13 @@ public enum DizeParser {
             if encoding == 2 {
                 payload = xorDecode(raw)
                 payload = [UInt8](try ZipReader.inflateZlib(Data(payload)))
+                // Диагностика: если распаковка дала не сырой размер, сразу видно,
+                // какой блок и насколько обрезан (раньше это всплывало непонятным
+                // «EOF» глубоко внутри разбора блока).
+                if payload.count != rawSize {
+                    throw SagaDizeError.corruptData(
+                        "блок \(tag)#\(blockIndex) (поз. \(blockStart)): распаковано \(payload.count) байт, ожидалось \(rawSize)")
+                }
             }
 
             switch tag {
@@ -97,6 +107,11 @@ public enum DizeParser {
             default:
                 break
             }
+            } catch let error as SagaDizeError {
+                throw SagaDizeError.corruptData(
+                    "блок#\(blockIndex) (поз. \(blockStart)): \(error.description)")
+            }
+            blockIndex += 1
         }
         _ = version
 
