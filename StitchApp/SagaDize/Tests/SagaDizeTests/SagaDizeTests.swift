@@ -40,7 +40,11 @@ final class SagaDizeTests: XCTestCase {
         XCTAssertEqual(r.stitchCount, Self.fullStitches + Self.halfStitches + Self.knots)
         XCTAssertEqual(r.palette.count, Self.paletteSize)
         XCTAssertEqual(r.backStitchCount, Self.backStitch)
-        XCTAssertEqual(r.filledCells, r.stitchCount)
+        // Все 939 узлов (pinch) в «Гальшат» лежат поверх уже вышитых стежков
+        // (в French knots узел накрывает крестик/полкрестик), поэтому
+        // уникальных клеток меньше общего числа стежков:
+        // 26220 = full + half, а stitchCount = 27159 со всеми узлами.
+        XCTAssertEqual(r.filledCells, Self.fullStitches + Self.halfStitches)
         XCTAssertEqual(r.cells.count, Self.w * Self.h)
     }
 
@@ -91,6 +95,8 @@ final class SagaDizeTests: XCTestCase {
         XCTAssertNotEqual(p1.id, p3.id)
         XCTAssertEqual(p1.width, Self.w)
         XCTAssertEqual(p1.height, Self.h)
-        XCTAssertEqual(p1.stitchCount, Self.fullStitches + Self.halfStitches + Self.knots)
+        // Pattern.stitchCount считает непустые клетки; узлы в «Гальшат»
+        // накладываются на существующие стежки, поэтому 26220, а не 27159.
+        XCTAssertEqual(p1.stitchCount, Self.fullStitches + Self.halfStitches)
     }
 }
