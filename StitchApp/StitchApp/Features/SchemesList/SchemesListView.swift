@@ -36,13 +36,33 @@ struct SchemesListView: View {
             .fileImporter(isPresented: $showImporter,
                           allowedContentTypes: [.pdf, .data],
                           allowsMultipleSelection: false) { result in
-                if case let .success(urls) = result, let url = urls.first {
+                do {
+                    let urls = try result.get()
+                    guard let url = urls.first else { return }
                     // Sicherheitsbookmark: начинаем доступ к файлу Files app
-                    guard url.startAccessingSecurityScopedResource() else { return }
-                    library.importPDF(from: url)
-                    url.stopAccessingSecurityScopedResource()
+                    let started = url.startAccessingSecurityScopedResource()
+                    defer { if started { url.stopAccessingSecurityScopedResource() } }
+                    // Маршрутизируем по расширению: раньше всё уходило в
+                    // importPDF, и .saga/.dize молча падали в ошибку.
+                    switch url.pathExtension.lowercased() {
+                    case "saga", "dize":
+                        library.importSagaDize(from: url)
+                    default:
+                        library.importPDF(from: url)
+                    }
+                } catch {
+                    library.importError = "Не удалось открыть файл: \(error.localizedDescription)"
                 }
             }
+            // Ошибки импорта раньше нигде не показывались — теперь видно
+            .alert("Импорт не удался", isPresented: Binding(
+                get: { library.importError != nil },
+                set: { if !$0 { library.importError = nil } }
+            ), actions: {
+                Button("OK", role: .cancel) {}
+            }, message: {
+                Text(library.importError ?? "")
+            })
             .navigationDestination(item: $selectedPattern) { pattern in
                 StitchGridView(pattern: pattern, library: library)
             }

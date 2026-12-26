@@ -3,6 +3,7 @@ import Foundation
 import SwiftUI
 import PatternKit
 import PDFPattern
+import SagaDize
 
 /// Хранилище паттернов и прогресса. Персистентность: JSON в Documents.
 @MainActor
@@ -73,6 +74,36 @@ final class PatternLibrary: ObservableObject {
             scheduleSave()
         } catch {
             importError = "Не удалось разобрать PDF: \(error.localizedDescription)"
+        }
+    }
+
+    /// Импорт .saga/.dize: парсинг через пакет SagaDize (открытые парсеры
+    /// из Cross Stitch Saga / Paradise). UUID паттерна детерминирован —
+    /// повторный импорт того же файла сохраняет прогресс.
+    func importSagaDize(from sourceURL: URL) {
+        let ext = sourceURL.pathExtension.lowercased()
+        let destURL = docsDir.appendingPathComponent(sourceURL.lastPathComponent)
+        do {
+            if FileManager.default.fileExists(atPath: destURL.path) {
+                try FileManager.default.removeItem(at: destURL)
+            }
+            try FileManager.default.copyItem(at: sourceURL, to: destURL)
+        } catch {
+            importError = "Не удалось скопировать файл: \(error.localizedDescription)"
+            return
+        }
+        do {
+            let data = try Data(contentsOf: destURL)
+            let (pattern, _) = try SagaDize.makePattern(
+                data: data,
+                fileExtension: ext,
+                name: sourceURL.deletingPathExtension().lastPathComponent)
+            // Повторный импорт: заменяем прежнюю копию паттерна (тот же id)
+            patterns.removeAll { $0.id == pattern.id }
+            patterns.append(pattern)
+            scheduleSave()
+        } catch {
+            importError = "Не удалось разобрать .\(ext): \(error.localizedDescription)"
         }
     }
 

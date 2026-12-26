@@ -85,16 +85,29 @@ struct GridCanvas: View {
             .gesture(
                     DragGesture(minimumDistance: 0)
                         .onChanged { value in
-                            if abs(value.translation.width) > 4 || abs(value.translation.height) > 4 {
-                                didDrag = true
+                            if !didDrag {
+                                if abs(value.translation.width) > 4 || abs(value.translation.height) > 4 {
+                                    // начало жеста: фиксируем базовую точку панорамы ДО сдвига.
+                                    // Важно: НЕ обновлять dragStartPan в onChange(model.pan),
+                                    // иначе база плывёт за пальцем и смещения суммируются
+                                    // экспоненциально — холст улетает.
+                                    didDrag = true
+                                    dragStartPan = model.pan
+                                }
                             }
                             if didDrag {
-                                model.pan = CGSize(width: dragStartPan.width + value.translation.width,
-                                                   height: dragStartPan.height + value.translation.height)
+                                // ограничиваем пан, чтобы контент не уходил полностью за экран
+                                let maxPanX = max(0, (contentW - geo.size.width) / 2 + cell * 2)
+                                let maxPanY = max(0, (contentH - geo.size.height) / 2 + cell * 2)
+                                model.pan = CGSize(
+                                    width: min(max(dragStartPan.width + value.translation.width, -maxPanX), maxPanX),
+                                    height: min(max(dragStartPan.height + value.translation.height, -maxPanY), maxPanY))
                             }
                         }
                         .onEnded { value in
-                            if !didDrag {
+                            if didDrag {
+                                didDrag = false
+                            } else {
                                 // тап — отметить/стереть клетку под точкой
                                 let col = Int((value.location.x - offsetX) / cell)
                                 let row = Int((value.location.y - offsetY) / cell)
@@ -103,7 +116,6 @@ struct GridCanvas: View {
                                     model.tap(atCell: row * model.pattern.width + col) { }
                                 }
                             }
-                            didDrag = false
                         }
             )
             .simultaneousGesture(
@@ -123,8 +135,7 @@ struct GridCanvas: View {
                     model.resetZoom(around: .zero)
                 }
             }
-            .onAppear { dragStartPan = model.pan }
-            .onChange(of: model.pan) { _, newValue in dragStartPan = newValue }
+
         }
     }
 
