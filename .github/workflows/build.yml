@@ -61,6 +61,14 @@ jobs:
           echo "--- LAST 150 LINES OF BUILD LOG ---"
           tail -150 build-output.log
 
+      - name: Annotate build errors (видны без авторизации)
+        if: always()
+        working-directory: StitchApp
+        run: |
+          grep -n -E ": (error|fatal error):" build-output.log | head -40 | python3 -c "import sys
+for line in sys.stdin:
+    print('::error file=' + line.split(':', 1)[1].split(':', 1)[0].strip() + '::' + line.strip().replace('%','%25').replace('\n','%0A'), end='')" || true
+
       - name: Package unsigned IPA
         working-directory: StitchApp
         run: |
@@ -103,6 +111,14 @@ jobs:
             2>&1 | tee build-sim.log
           echo "--- LAST 150 LINES OF SIM BUILD LOG ---"
           tail -150 build-sim.log
+
+      - name: Annotate sim build errors (видны без авторизации)
+        if: always()
+        working-directory: StitchApp
+        run: |
+          grep -n -E ": (error|fatal error):" build-sim.log | head -40 | python3 -c "import sys
+for line in sys.stdin:
+    print('::error file=' + line.split(':', 1)[1].split(':', 1)[0].strip() + '::' + line.strip().replace('%','%25').replace('\n','%0A'), end='')" || true
 
       - name: Boot simulator, install, launch, screenshot
         working-directory: StitchApp
