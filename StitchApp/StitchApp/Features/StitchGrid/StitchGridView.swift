@@ -1,4 +1,3 @@
-
 import SwiftUI
 import PatternKit
 
@@ -7,7 +6,6 @@ struct StitchGridView: View {
     @EnvironmentObject var library: PatternLibrary
     @Environment(\.dismiss) private var dismiss
     @StateObject var model: StitchModel
-    @State private var showToast = false
 
     init(pattern: Pattern, library: PatternLibrary) {
         _model = StateObject(wrappedValue: StitchModel(pattern: pattern, library: library))
@@ -19,7 +17,18 @@ struct StitchGridView: View {
 
             VStack(spacing: 0) {
                 header
-                GridCanvas(model: model)
+                GridCanvasView(model: model,
+                               onTap: { index in
+                                   // Тост о закрытом цвете выставляет checkColorCompleted внутри модели.
+                                   model.tap(atCell: index, completedColors: {})
+                               },
+                               onStrokeBegin: { index in
+                                   model.beginStroke(atCell: index)
+                               },
+                               onStrokeCell: { index in
+                                   model.strokeCell(index)
+                               },
+                               onStrokeEnd: { model.endStroke() })
                     .background(Theme.background)
             }
 
@@ -82,6 +91,7 @@ struct StitchGridView: View {
                         .foregroundStyle(Theme.textSecondary)
                 }
                 Spacer()
+                displayToggles
                 Button {
                     model.showProgress = true
                 } label: {
@@ -104,5 +114,32 @@ struct StitchGridView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
+    }
+
+    /// Переключатели режима отображения: Ч/Б (лампочка), центральные оси, линейки.
+    private var displayToggles: some View {
+        HStack(spacing: 14) {
+            Button {
+                model.blackAndWhite.toggle()
+            } label: {
+                Image(systemName: model.blackAndWhite ? "lightbulb.fill" : "lightbulb")
+                    .foregroundStyle(model.blackAndWhite ? Theme.accent : Theme.textPrimary)
+            }
+            .accessibilityLabel("Чёрно-белый режим")
+            Button {
+                model.showAxes.toggle()
+            } label: {
+                Image(systemName: model.showAxes ? "crosshair.circle.fill" : "crosshair.circle")
+                    .foregroundStyle(model.showAxes ? Theme.accent : Theme.textPrimary)
+            }
+            .accessibilityLabel("Центральные оси")
+            Button {
+                model.showRulers.toggle()
+            } label: {
+                Image(systemName: model.showRulers ? "ruler.fill" : "ruler")
+                    .foregroundStyle(model.showRulers ? Theme.accent : Theme.textPrimary)
+            }
+            .accessibilityLabel("Линейки")
+        }
     }
 }

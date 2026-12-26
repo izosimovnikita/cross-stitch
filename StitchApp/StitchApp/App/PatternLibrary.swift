@@ -110,6 +110,15 @@ final class PatternLibrary: ObservableObject {
     func removePattern(_ pattern: Pattern) {
         patterns.removeAll { $0.id == pattern.id }
         progress[pattern.id] = nil
+        // Best-effort: убираем скопированный при импорте исходный файл,
+        // чтобы в Documents не копились осиротевшие .saga/.dize/.pdf.
+        let stem = pattern.name
+        if let files = try? FileManager.default.contentsOfDirectory(at: docsDir,
+                                                                     includingPropertiesForKeys: nil) {
+            for file in files where file.deletingPathExtension().lastPathComponent == stem {
+                try? FileManager.default.removeItem(at: file)
+            }
+        }
         scheduleSave()
     }
 

@@ -1,5 +1,5 @@
-
 import SwiftUI
+import PatternKit
 
 /// Плавающая нижняя панель инструментов.
 struct BottomToolbar: View {
@@ -8,13 +8,14 @@ struct BottomToolbar: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            // Текущий цвет
+            // 1. Текущая нить: квадрат окрашен в цвет выбранного символа
+            //    (реактивно — @ObservedObject + @Published currentColorIndex).
             Button {
                 onPalette()
             } label: {
                 VStack(spacing: 3) {
                     RoundedRectangle(cornerRadius: 6)
-                        .fill(Theme.accent)
+                        .fill(currentColor)
                         .frame(width: 34, height: 34)
                         .overlay(
                             RoundedRectangle(cornerRadius: 6)
@@ -26,19 +27,19 @@ struct BottomToolbar: View {
                 }
             }
 
-            toolButton(model.tool == .mark ? "hand.draw.fill" : "hand.raised.fill",
-                       title: model.tool == .mark ? "Отметка" : "Смотреть") {
-                model.setTool(model.tool == .mark ? .erase : .mark)
+            // Режим: «Отметка» / «Смотреть». Управляет жестами канваса.
+            toolButton(model.mode == .mark ? "hand.draw.fill" : "hand.raised.fill",
+                       title: model.mode == .mark ? "Отметка" : "Смотреть",
+                       active: model.mode == .mark) {
+                model.toggleMode()
             }
-
-            toolButton("paintpalette.fill", title: "Цвета") { onPalette() }
 
             toolButton("arrow.uturn.backward", title: "Отмена") {
                 model.undo()
             }
             .disabled(!model.canUndo)
 
-            toolButton("viewfinder", title: "Изоляция") {
+            toolButton("viewfinder", title: "Изоляция", active: model.isolation) {
                 model.isolation.toggle()
             }
         }
@@ -48,22 +49,29 @@ struct BottomToolbar: View {
         .shadow(radius: 10, y: 4)
     }
 
+    private var currentColor: Color {
+        guard model.currentColorIndex < model.pattern.colors.count else { return Theme.accent }
+        return model.pattern.colors[model.currentColorIndex].uiColor
+    }
+
     private var colorLabel: String {
         let c = model.pattern.colors[model.currentColorIndex]
         return c.dmcNumber > 0 ? String(c.dmcNumber) : c.hex
     }
 
-    private func toolButton(_ icon: String, title: String, action: @escaping () -> Void) -> some View {
+    private func toolButton(_ icon: String, title: String, active: Bool = false,
+                            action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: 3) {
                 Image(systemName: icon)
                     .font(.system(size: 18))
-                    .foregroundStyle(Theme.textPrimary)
+                    .foregroundStyle(active ? Theme.accent : Theme.textPrimary)
                     .frame(width: 34, height: 34)
                 Text(title)
                     .font(.caption2)
-                    .foregroundStyle(Theme.textSecondary)
+                    .foregroundStyle(active ? Theme.accent : Theme.textSecondary)
             }
         }
+        .buttonStyle(.plain)
     }
 }

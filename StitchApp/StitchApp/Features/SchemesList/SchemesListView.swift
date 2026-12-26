@@ -7,6 +7,7 @@ struct SchemesListView: View {
     @EnvironmentObject var library: PatternLibrary
     @State private var showImporter = false
     @State private var selectedPattern: Pattern?
+    @State private var pendingDeletion: Pattern?
 
     var body: some View {
         NavigationStack {
@@ -15,8 +16,11 @@ struct SchemesListView: View {
                 List {
                     ForEach(library.patterns) { pattern in
                         PatternCard(pattern: pattern,
-                                    tracker: library.tracker(for: pattern)) {
+                                    tracker: library.tracker(for: pattern),
+                                    canDelete: pattern.name != "Гальшат (демо)") {
                             selectedPattern = pattern
+                        } onRequestDelete: {
+                            pendingDeletion = pattern
                         }
                         .listRowBackground(Theme.surface)
                     }
@@ -63,6 +67,19 @@ struct SchemesListView: View {
             }, message: {
                 Text(library.importError ?? "")
             })
+            .confirmationDialog("Удалить схему?",
+                                isPresented: Binding(
+                                    get: { pendingDeletion != nil },
+                                    set: { if !$0 { pendingDeletion = nil } }),
+                                presenting: pendingDeletion) { pattern in
+                Button("Удалить", role: .destructive) {
+                    library.removePattern(pattern)
+                    pendingDeletion = nil
+                }
+                Button("Отмена", role: .cancel) { pendingDeletion = nil }
+            } message: { pattern in
+                Text("«\(pattern.name)» и весь прогресс по ней будут удалены без возможности восстановления.")
+            }
             .navigationDestination(item: $selectedPattern) { pattern in
                 StitchGridView(pattern: pattern, library: library)
             }
@@ -73,10 +90,14 @@ struct SchemesListView: View {
 struct PatternCard: View {
     let pattern: Pattern
     let tracker: ProgressTracker
+    var canDelete: Bool = true
     var onTap: () -> Void
+    var onRequestDelete: () -> Void = {}
 
     var body: some View {
-        Button(action: onTap) {
+        // Карточка — не Button: вложенное Menu внутри Button не получает касаний.
+        // Открытие схемы — onTapGesture на левой части, меню действий — соседний контрол.
+        HStack(spacing: 12) {
             HStack(spacing: 12) {
                 MiniThumbnail(pattern: pattern, tracker: tracker)
                     .frame(width: 56, height: 56)
@@ -91,10 +112,26 @@ struct PatternCard: View {
                     ProgressView(value: Double(tracker.count), total: Double(max(pattern.stitchCount, 1)))
                         .tint(Theme.accent)
                 }
-                Spacer()
             }
-            .padding(.vertical, 4)
+            .contentShape(Rectangle())
+            .onTapGesture(perform: onTap)
+
+            Spacer()
+
+            if canDelete {
+                Menu {
+                    Button("Удалить", role: .destructive, action: onRequestDelete)
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                        .font(.title3)
+                        .foregroundStyle(Theme.textSecondary)
+                        .padding(6)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel("Действия")
+            }
         }
+        .padding(.vertical, 4)
     }
 }
 

@@ -2,9 +2,9 @@
 import SwiftUI
 import PatternKit
 
-enum GridTool {
-    case mark    // один палец — отметить
-    case erase   // ластик
+enum GridMode {
+    case view    // один палец — панорамирование/зум, отметка отключена
+    case mark    // один палец — отметка (тап или проведение), панорама — двумя пальцами
 }
 
 /// ViewModel основного экрана вышивки.
@@ -15,7 +15,10 @@ final class StitchModel: ObservableObject {
 
     @Published var progress: ProgressTracker
     @Published var currentColorIndex: Int
-    @Published var tool: GridTool = .mark
+    @Published var mode: GridMode = .view
+    @Published var blackAndWhite: Bool = false   // режим отображения: ч/б (по аналогии с «лампочкой»)
+    @Published var showAxes: Bool = true         // центральные оси
+    @Published var showRulers: Bool = true       // линейки с нумерацией по краям
     @Published var isolation: Bool = false
     @Published var zoom: CGFloat = 1.0
     @Published var pan: CGSize = .zero
@@ -40,20 +43,41 @@ final class StitchModel: ObservableObject {
 
     // MARK: - Отметка клетки
 
+    /// Одиночный тап: переключает отметку (только в режиме «Отметка»).
     func tap(atCell index: Int, completedColors: @escaping () -> Void) {
-        guard pattern.cell(atRow: index / pattern.width, col: index % pattern.width) != nil else { return }
-        let wasMarked = progress.marked.contains(index)
-        switch tool {
-        case .mark:
-            if wasMarked { undoStack.append((index, true)); library.unmark(pattern, index: index) }
-            else {
-                // авто-переход: если текущий цвет уже выбран не для этой клетки —
-                // при первом действии просто отмечаем (цвет клетки может отличаться)
-                undoStack.append((index, false)); library.mark(pattern, index: index)
-            }
-        case .erase:
-            if wasMarked { undoStack.append((index, true)); library.unmark(pattern, index: index) }
-        }
+        guard mode == .mark, pattern.cell(atRow: index / pattern.width, col: index % pattern.width) != nil else { return }
+        applyMark(index, to: !progress.marked.contains(index), completedColors: completedColors)
+    }
+
+    // MARK: - Проведение пальца (stroke)
+
+    /// Первый попавшийся клеткой жест: фиксируем целевое состояние (противоположное
+    /// текущему) и применяем его. Возвращает target, или nil, если жест игнорируется
+    /// (не режим «Отметка» или пустая клетка).
+    func beginStroke(atCell index: Int) -> Bool? {
+        guard mode == .mark, pattern.cell(atRow: index / pattern.width, col: index % pattern.width) != nil else { return nil }
+        let target = !progress.marked.contains(index)
+        strokeTarget = target
+        applyMark(index, to: target, completedColors: {})
+        return target
+    }
+
+    /// Последующие клетки одного жеста — все в зафиксированном состоянии.
+    func strokeCell(_ index: Int) {
+        guard let target = strokeTarget,
+              pattern.cell(atRow: index / pattern.width, col: index % pattern.width) != nil else { return }
+        applyMark(index, to: target, completedColors: {})
+    }
+
+    func endStroke() { strokeTarget = nil }
+
+    private var strokeTarget: Bool? = nil
+
+    /// Общая точка применения отметки: undo-стек, хранилище, прогресс, проверка закрытия цвета.
+    private func applyMark(_ index: Int, to marked: Bool, completedColors: @escaping () -> Void) {
+        guard progress.marked.contains(index) != marked else { return }   // уже в нужном состоянии
+        undoStack.append((index, !marked))
+        if marked { library.mark(pattern, index: index) } else { library.unmark(pattern, index: index) }
         syncProgress()
         checkColorCompleted(index, completedColors: completedColors)
     }
@@ -67,9 +91,12 @@ final class StitchModel: ObservableObject {
 
     var canUndo: Bool { !undoStack.isEmpty }
 
-    func setTool(_ t: GridTool) {
-        tool = t
+    func setMode(_ m: GridMode) {
+        if m != mode { strokeTarget = nil }
+        mode = m
     }
+
+    func toggleMode() { setMode(mode == .view ? .mark : .view) }
 
     // MARK: - Цвета
 
