@@ -23,8 +23,7 @@ public enum DizeParser {
         while !r.isAtEnd {
             let tag = try r.ascii(4)
             _ = try r.u16()
-            let rawSize: Int
-            if encoding == 2 { rawSize = Int(try r.u32()) } else { rawSize = 0 }
+            _ = Int(try r.u32())   // rawSize (распакованный размер)
             let stored = Int(try r.u32())
             let raw = try r.skipAndTake(stored)
 
