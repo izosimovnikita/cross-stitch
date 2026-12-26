@@ -44,3 +44,4 @@ build*.log
 ci_*.log
 sim_*.log
 tmp_*.bin
+.unsloth-packages/  
