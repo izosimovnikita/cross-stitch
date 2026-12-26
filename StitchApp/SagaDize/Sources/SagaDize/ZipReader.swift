@@ -45,10 +45,12 @@ struct ZipReader {
             throw SagaDizeError.corruptData("данные сжатого блока")
         }
         let payload = Array(data[off..<(off + e.compressedSize)])
-        let result: [UInt8]
+        // Публичные API ZipReader отдают Data (как inflateZlib и read) —
+        // конвертация в [UInt8] живёт здесь, в единственном месте.
+        let result: Data
         switch e.method {
         case 0:
-            result = payload // store
+            result = Data(payload) // store
         case 8:
             result = try Self.inflateRawDeflate(payload)
         default:
@@ -56,10 +58,10 @@ struct ZipReader {
         }
         // zip хранит CRC-32 в центральном каталоге — сверяем, что распаковалось
         // именно то, что было записано (защита от тихой порчи данных).
-        guard CRC32.check(result) == e.crc32 else {
+        guard CRC32.check([UInt8](result)) == e.crc32 else {
             throw SagaDizeError.corruptData("crc32 mismatch (\(name)): данные повреждены или декодированы неверно")
         }
-        return Data(result)
+        return result
     }
 
     // MARK: - Внутреннее
@@ -107,8 +109,8 @@ struct ZipReader {
 
     /// Сырой DEFLATE (RFC 1951) — ровно то, что ожидает Apple COMPRESSION_ZLIB.
     /// Так устроены deflate-записи zip (.saga).
-    static func inflateRawDeflate(_ payload: [UInt8]) throws -> [UInt8] {
-        [UInt8](try zlibDecode(payload))
+    static func inflateRawDeflate(_ payload: [UInt8]) throws -> Data {
+        try zlibDecode(payload)
     }
 
     /// Полный zlib-поток (RFC 1950): 2-байтовый заголовок + сырой DEFLATE
