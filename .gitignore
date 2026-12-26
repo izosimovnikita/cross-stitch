@@ -40,8 +40,12 @@ simulator-screenshot.zip
 
 # скачанные логи CI-джоб и временные дампы
 job_*.log
+job_*.txt
+joblogs.zip
 build*.log
 ci_*.log
 sim_*.log
 tmp_*.bin
-.unsloth-packages/  
+sim_swift.py
+.unsloth-packages/
+
