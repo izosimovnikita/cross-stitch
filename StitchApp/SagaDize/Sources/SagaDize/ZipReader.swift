@@ -107,8 +107,8 @@ struct ZipReader {
 
     /// Сырой DEFLATE (RFC 1951) — ровно то, что ожидает Apple COMPRESSION_ZLIB.
     /// Так устроены deflate-записи zip (.saga).
-    static func inflateRawDeflate(_ payload: [UInt8]) throws -> Data {
-        try zlibDecode(payload)
+    static func inflateRawDeflate(_ payload: [UInt8]) throws -> [UInt8] {
+        [UInt8](try zlibDecode(payload))
     }
 
     /// Полный zlib-поток (RFC 1950): 2-байтовый заголовок + сырой DEFLATE
