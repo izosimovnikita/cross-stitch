@@ -74,9 +74,14 @@ jobs:
         working-directory: StitchApp
         run: |
           APP=$(find build -name "StitchApp.app" -type d | head -1)
-          mkdir -p payload
-          cp -R "$APP" payload/StitchApp.app
-          zip -qr StitchApp-unsigned.ipa payload
+          # Корень IPA — каталог строго с заглавной «Payload»: SideStore
+          # ищет именно Payload/*.app/Info.plist (регистр важен).
+          mkdir -p Payload
+          cp -R "$APP" Payload/StitchApp.app
+          zip -qr StitchApp-unsigned.ipa Payload
+          # самопроверка структуры перед выгрузкой артефакта
+          unzip -l StitchApp-unsigned.ipa | grep -E "Payload/StitchApp.app/Info.plist" >/dev/null \
+            && echo "IPA structure OK" || { echo "::error title=Bad IPA::Payload/Info.plist not found in archive"; unzip -l StitchApp-unsigned.ipa | head -20; exit 1; }
           ls -lh StitchApp-unsigned.ipa
 
       - name: Upload IPA artifact
