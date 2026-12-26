@@ -281,9 +281,9 @@ final class GridCanvas: UIView {
                 }
                 guard let fill else { continue }
                 if isolate, let threadIndex = pattern.cells[index], threadIndex != current {
-                    context.setFillColor(fill.withAlphaComponent(0.25))
+                    context.setFillColor(fill.withAlphaComponent(0.25).cgColor)
                 } else {
-                    context.setFillColor(fill)
+                    context.setFillColor(fill.cgColor)
                 }
                 context.fill(CGRect(x: origin.x + panOffset.x + CGFloat(col) * s,
                                     y: origin.y + panOffset.y + CGFloat(row) * s,
@@ -292,7 +292,7 @@ final class GridCanvas: UIView {
         }
 
         // 2. Хайлайтер вышитых клеток (полупрозрачный, читается на любом фоне).
-        context.setFillColor(highlighter)
+        context.setFillColor(highlighter.cgColor)
         for row in minRow...maxRow {
             for col in minCol...maxCol {
                 let index = row * pattern.width + col
@@ -329,8 +329,8 @@ final class GridCanvas: UIView {
         }
 
         // 4. Сетка 1×1 и жирные линии каждые 10 клеток.
-        context.setStrokeColor(Theme.gridLineUIColor.withAlphaComponent(0.35))
-        context.lineWidth = 0.5
+        context.setStrokeColor(Theme.gridLineUIColor.withAlphaComponent(0.35).cgColor)
+        context.setLineWidth(0.5)
         for col in minCol...maxCol {
             let x = origin.x + panOffset.x + CGFloat(col) * s
             context.move(to: CGPoint(x: x, y: origin.y + panOffset.y + CGFloat(minRow) * s))
@@ -343,8 +343,8 @@ final class GridCanvas: UIView {
             context.addLine(to: CGPoint(x: origin.x + panOffset.x + CGFloat(maxCol + 1) * s, y: y))
             context.strokePath()
         }
-        context.setStrokeColor(Theme.gridLineUIColor)
-        context.lineWidth = 2.0
+        context.setStrokeColor(Theme.gridLineUIColor.cgColor)
+        context.setLineWidth(2.0)
         for col in stride(from: 0, through: pattern.width, by: 10) where col >= minCol && col <= maxCol + 1 {
             let x = origin.x + panOffset.x + CGFloat(col) * s
             context.move(to: CGPoint(x: x, y: origin.y + panOffset.y))
@@ -362,8 +362,8 @@ final class GridCanvas: UIView {
         if showAxes {
             let cx = origin.x + panOffset.x + CGFloat(pattern.width) * s / 2
             let cy = origin.y + panOffset.y + CGFloat(pattern.height) * s / 2
-            context.setStrokeColor(Theme.accentUIColor.withAlphaComponent(0.9))
-            context.lineWidth = 2.0
+            context.setStrokeColor(Theme.accentUIColor.withAlphaComponent(0.9).cgColor)
+            context.setLineWidth(2.0)
             context.move(to: CGPoint(x: cx, y: origin.y + panOffset.y))
             context.addLine(to: CGPoint(x: cx, y: origin.y + panOffset.y + CGFloat(pattern.height) * s))
             context.strokePath()
@@ -387,8 +387,8 @@ final class GridCanvas: UIView {
         let majorStep = 10
         let font = UIFont.monospacedSystemFont(ofSize: 11, weight: .medium)
         let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: Theme.textSecondaryUIColor]
-        context.setStrokeColor(Theme.gridLineUIColor)
-        context.lineWidth = 1.0
+        context.setStrokeColor(Theme.gridLineUIColor.cgColor)
+        context.setLineWidth(1.0)
 
         func label(_ text: String, at point: CGPoint) {
             let textSize = text.size(withAttributes: attrs)
@@ -398,7 +398,7 @@ final class GridCanvas: UIView {
         }
 
         // Граница линейки и «дорожка».
-        context.setFillColor(Theme.surfaceUIColor.withAlphaComponent(0.85))
+        context.setFillColor(Theme.surfaceUIColor.withAlphaComponent(0.85).cgColor)
         switch axis {
         case .horizontal:
             context.fill(CGRect(x: 0, y: 0, width: size, height: ruler))
@@ -430,7 +430,7 @@ final class GridCanvas: UIView {
             }
         }
         // Мелкие деления каждые 5 клеток.
-        context.setStrokeColor(Theme.gridLineUIColor.withAlphaComponent(0.5))
+        context.setStrokeColor(Theme.gridLineUIColor.withAlphaComponent(0.5).cgColor)
         for index in stride(from: 5, through: count, by: 5) where index % majorStep != 0 {
             let pos = (axis == .horizontal ? origin.x : origin.y) + offset + CGFloat(index) * cellSize
             switch axis {

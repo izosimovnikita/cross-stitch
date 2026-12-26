@@ -73,6 +73,7 @@ public struct ProgressTracker: Equatable {
     public func isMarked(_ index: Int) -> Bool { marked.contains(index) }
 
     /// Отметить клетку. Возвращает false, если уже была отмечена.
+    @discardableResult
     public mutating func mark(_ index: Int) -> Bool {
         guard !marked.contains(index) else { return false }
         marked.insert(index)
@@ -80,6 +81,7 @@ public struct ProgressTracker: Equatable {
     }
 
     /// Снять отметку. Возвращает false, если не было отмечена.
+    @discardableResult
     public mutating func unmark(_ index: Int) -> Bool {
         guard marked.contains(index) else { return false }
         marked.remove(index)
