@@ -18,6 +18,12 @@ public struct SagaDizeResult {
 /// Детерминированный UUID из строки (два FNV-1a хеша → 16 байт).
 /// Используется вместо UUID(), чтобы повторный импорт одного и того же файла
 /// сохранял прогресс по существующему паттерну.
+/// Hex с ведущими нулями до 16 символов (UUID uuidString: требует ровно 8-4-4-4-12).
+private func paddedHex(_ v: UInt64) -> String {
+    let h = String(v, radix: 16)
+    return String(repeating: "0", count: 16 - h.count) + h
+}
+
 func deterministicUUID(_ seed: String) -> UUID {
     var h1: UInt64 = 0xcbf29ce484222325
     var h2: UInt64 = 0x84222325cbf29ce4
@@ -27,13 +33,16 @@ func deterministicUUID(_ seed: String) -> UUID {
     }
     // ВАЖНО: UUID(uuidString:) принимает только строку с дефисами; 32 hex-символа
     // без дефисов дают nil, и старый код тихо подставлял случайный UUID()
-    // (прогресс не сохранялся). Собираем UUID прямо из байтов хеша.
-    var bytes = uuid_t()
-    withUnsafeMutableBytes(of: &bytes) { buf in
-        buf.storeBytes(of: h1.bigEndian, toByteOffset: 0, as: UInt64.self)
-        buf.storeBytes(of: h2.bigEndian, toByteOffset: 8, as: UInt64.self)
-    }
-    return UUID(uuid: bytes)
+    // (прогресс не сохранялся).
+    // НЕ используем uuid_t()/withUnsafeMutableBytes: Swift-компилятор крэшится
+    // на инициализации uuid_t ("failed to produce diagnostic", баг компилятора,
+    // воспроизводится на Xcode 26.6). Собираем hex-строку вручную.
+    let hex = paddedHex(h1) + paddedHex(h2)
+    let s = Array(hex)
+    func part(_ a: Int, _ b: Int) -> String { String(s[a..<b]) }
+    let str = part(0, 8) + "-" + part(8, 12) + "-" + part(12, 16) + "-" +
+              part(16, 20) + "-" + part(20, 32)
+    return UUID(uuidString: str)!
 }
 
 public enum SagaDize {

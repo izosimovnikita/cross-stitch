@@ -8,11 +8,9 @@ class NR(urllib.request.HTTPRedirectHandler):
         return urllib.request.Request(newurl, headers=h, data=req.data)
 
 op = urllib.request.build_opener(NR)
-url = "https://api.github.com/repos/izosimovnikita/cross-stitch/actions/jobs/160316828427/logs"
+url = "https://api.github.com/repos/izosimovnikita/cross-stitch/actions/jobs/160358348136/logs"
 req = urllib.request.Request(url, headers={"Authorization": "Bearer " + tok, "User-Agent": "stitch-ci"})
 r = op.open(req)
 print(r.status, r.headers.get("content-type"))
 data = r.read()
-text = data.decode("utf-8", "replace")
-open("sim_build.log", "w", encoding="utf-8").write(text)
-print("saved", len(text))
+open('job_build_fail2.log','wb').write(data)
