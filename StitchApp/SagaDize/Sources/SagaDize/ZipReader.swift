@@ -3,10 +3,18 @@ import Compression
 
 /// Минимальный читалок zip (store/deflate) на Compression.
 /// Нужен только для .saga: внутри zip лежат .xpub-файлы.
+///
+/// ВАЖНО: кодек Apple `COMPRESSION_ZLIB` — это *сырой* DEFLATE (RFC 1951),
+/// а не zlib-контейнер (RFC 1950). Это прямо указано в документации Apple
+/// (эквивалент `deflateInit2(..., -15, ...)`: windowBits = -15, без заголовка).
+/// Поэтому для полного zlib-потока (формат .dize) мы сами снимаем заголовок
+/// и хвост Adler-32, декодируем «сердцевину» и *проверяем* контрольную сумму —
+/// тогда ложь декодера становится громкой ошибкой, а не тихой порчей данных.
 struct ZipReader {
     struct Entry {
         let name: String
         let method: UInt16
+        let crc32: UInt32
         let compressedSize: Int
         let localHeaderOffset: Int
     }
@@ -37,14 +45,21 @@ struct ZipReader {
             throw SagaDizeError.corruptData("данные сжатого блока")
         }
         let payload = Array(data[off..<(off + e.compressedSize)])
+        let result: [UInt8]
         switch e.method {
         case 0:
-            return Data(payload)
+            result = payload // store
         case 8:
-            return try Self.inflateRawDeflate(payload)
+            result = try Self.inflateRawDeflate(payload)
         default:
             throw SagaDizeError.unsupportedCompression(Int(e.method))
         }
+        // zip хранит CRC-32 в центральном каталоге — сверяем, что распаковалось
+        // именно то, что было записано (защита от тихой порчи данных).
+        guard CRC32.check(result) == e.crc32 else {
+            throw SagaDizeError.corruptData("crc32 mismatch (\(name)): данные повреждены или декодированы неверно")
+        }
+        return Data(result)
     }
 
     // MARK: - Внутреннее
@@ -80,40 +95,65 @@ struct ZipReader {
             let localOff = Int(d[off + 42]) | Int(d[off + 43]) << 8
                        | Int(d[off + 44]) << 16 | Int(d[off + 45]) << 24
             let name = String(decoding: Array(d[(off + 46)..<(off + 46 + fnLen)]), as: UTF8.self)
-            result.append(Entry(name: name, method: method, compressedSize: compSize, localHeaderOffset: localOff))
+            // CRC-32 файла лежит в центральном каталоге, смещение 16.
+            let crc = Int(d[off + 16]) | Int(d[off + 17]) << 8
+                    | Int(d[off + 18]) << 16 | Int(d[off + 19]) << 24
+            result.append(Entry(name: name, method: method, crc32: UInt32(crc),
+                                compressedSize: compSize, localHeaderOffset: localOff))
             off += 46 + fnLen + exLen + cmLen
         }
         return result
     }
 
-    /// Raw-deflate из zip: добавляем 2 байта zlib-заголовка и срезаем их из выхода.
+    /// Сырой DEFLATE (RFC 1951) — ровно то, что ожидает Apple COMPRESSION_ZLIB.
+    /// Так устроены deflate-записи zip (.saga).
     static func inflateRawDeflate(_ payload: [UInt8]) throws -> Data {
-        try zlibDecode(payload, header: [0x78, 0x9C])
+        try zlibDecode(payload)
     }
 
-    /// Нормальный zlib-поток (как в .dize).
-    static func inflateZlib(_ payload: Data) throws -> Data {
-        try zlibDecode([UInt8](payload))
+    /// Полный zlib-поток (RFC 1950): 2-байтовый заголовок + сырой DEFLATE
+    /// + 4-байтовый Adler-32. Кодек Apple заголовок не знает, поэтому снимаем
+    /// его сами, декодируем «сердцевину» и сверяем Adler-32: если декодер
+    /// соврёт, получим громкую ошибку здесь, а не испорченные данные ниже.
+    static func inflateZlib(_ payload: [UInt8]) throws -> Data {
+        guard payload.count > 6 else {
+            throw SagaDizeError.corruptData("zlib: поток слишком короткий")
+        }
+        let cmf = Int(payload[0]), flg = Int(payload[1])
+        guard cmf & 0x0F == 8 else {
+            throw SagaDizeError.corruptData("zlib: не DEFLATE (CM=\(cmf & 0x0F))")
+        }
+        guard (cmf << 8 | flg) % 31 == 0 else {
+            throw SagaDizeError.corruptData("zlib: неверная контрольная сумма заголовка")
+        }
+        let raw = Array(payload[2..<(payload.count - 4)])
+        let expectedAdler = UInt32(payload[payload.count - 4]) << 24
+            | UInt32(payload[payload.count - 3]) << 16
+            | UInt32(payload[payload.count - 2]) << 8
+            | UInt32(payload[payload.count - 1])
+        let out = try zlibDecode(raw)
+        guard Adler32.check([UInt8](out)) == expectedAdler else {
+            throw SagaDizeError.corruptData("zlib: Adler-32 не сошёлся — декодер выдал мусор")
+        }
+        return out
     }
 
-    private static func zlibDecode(_ payload: [UInt8], header: [UInt8] = []) throws -> Data {
-        var input = Data()
-        input.reserveCapacity(header.count + payload.count)
-        input.append(contentsOf: header)
-        input.append(contentsOf: payload)
-
+    /// Сырой DEFLATE через Compression. `COMPRESSION_ZLIB` == raw DEFLATE
+    /// (RFC 1951, windowBits=-15 по документации Apple) — передаём поток
+    /// как есть, без каких-либо обёрток.
+    private static func zlibDecode(_ payload: [UInt8]) throws -> Data {
         var out = Data()
-        var capacity = max(1024, input.count * 8)
+        var capacity = max(1024, payload.count * 8)
         while true {
             var output = [UInt8](repeating: 0, count: capacity)
-            // compression_decode_buffer returns Int: bytes written, 0 on failure.
-            let written = input.withUnsafeBytes { rawIn -> Int in
+            // compression_decode_buffer: байт записано, 0 — ошибка/мало места.
+            let written = payload.withUnsafeBytes { rawIn -> Int in
                 output.withUnsafeMutableBytes { rawOut -> Int in
                     compression_decode_buffer(
                         rawOut.baseAddress!.assumingMemoryBound(to: UInt8.self),
                         capacity,
-                        rawIn.baseAddress!.assumingMemoryBound(to: UInt8.self) + header.count,
-                        input.count - header.count,
+                        rawIn.baseAddress!.assumingMemoryBound(to: UInt8.self),
+                        payload.count,
                         nil,
                         COMPRESSION_ZLIB
                     )
@@ -123,9 +163,9 @@ struct ZipReader {
                 out.append(contentsOf: output.prefix(written))
                 return out
             } else {
-                // Either buffer too small or decode error — grow and retry
+                // Либо буфер мал, либо ошибка декодирования — растим и повторяем
                 capacity *= 2
-                if capacity > 1 << 30 { throw SagaDizeError.corruptData("zlib: слишком большой выход") }
+                if capacity > 1 << 30 { throw SagaDizeError.corruptData("zlib: слишком большой выход / ошибка декодирования") }
             }
         }
     }

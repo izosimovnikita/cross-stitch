@@ -85,6 +85,40 @@ final class SagaDizeTests: XCTestCase {
         XCTAssertEqual(s.cells.compactMap { $0 }.count, d.cells.compactMap { $0 }.count)
     }
 
+    // MARK: - Кодеки: сырой DEFLATE (RFC 1951) vs zlib-поток (RFC 1950)
+    //
+    // Кодек Apple COMPRESSION_ZLIB — сырой DEFLATE (см. ZipReader.swift):
+    // полный zlib-поток (как в .dize) надо разбирать вручную и проверять
+    // Adler-32. Векторы ниже — zlib.compress(b"CrossStitchParadise", 9).
+
+    private static let zlibStream: [UInt8] = [
+        0x78, 0xda, 0x73, 0x2e, 0xca, 0x2f, 0x2e, 0x0e, 0x2e, 0xc9,
+        0x2c, 0x49, 0xce, 0x08, 0x48, 0x2c, 0x4a, 0x4c, 0xc9, 0x2c,
+        0x4e, 0x05, 0x00, 0x4c, 0x06, 0x07, 0xa3
+    ]
+    private static let rawDeflate: [UInt8] = [
+        0x73, 0x2e, 0xca, 0x2f, 0x2e, 0x0e, 0x2e, 0xc9, 0x2c, 0x49,
+        0xce, 0x08, 0x48, 0x2c, 0x4a, 0x4c, 0xc9, 0x2c, 0x4e, 0x05, 0x00
+    ]
+
+    func testInflateZlibRoundTrip() throws {
+        let out = try ZipReader.inflateZlib(Self.zlibStream)
+        XCTAssertEqual(String(data: out, encoding: .utf8), "CrossStitchParadise")
+    }
+
+    func testInflateRawDeflate() throws {
+        let out = try ZipReader.inflateRawDeflate(Self.rawDeflate)
+        XCTAssertEqual(String(data: out, encoding: .utf8), "CrossStitchParadise")
+    }
+
+    /// Испорченный Adler-32 (перевёрнут последний байт): декодер мог бы
+    /// молча вернуть мусор — проверка контрольной суммы обязана это поймать.
+    func testInflateZlibRejectsBadAdler() {
+        var bad = Self.zlibStream
+        bad[bad.count - 1] ^= 0xFF
+        XCTAssertThrowsError(try ZipReader.inflateZlib(bad))
+    }
+
     func testMakePatternDeterministic() throws {
         let url = try fixtureURL("Galchatat.saga")
         let data = try Data(contentsOf: url)

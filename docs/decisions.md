@@ -17,3 +17,12 @@ Format: **Date — Decision — Why.**
 - **2026-12-25 — Mockup before code.** Recreate the HTML mockup, get feedback, then scaffold SwiftUI.
 - **2026-12-25 — Bottom floating toolbar for v1.** Side strip possible later; isolation style
   (dim vs hide) and auto-center-on-reopen still open — decide with mockup feedback.
+- **2026-12-26 — Apple `COMPRESSION_ZLIB` = raw DEFLATE (RFC 1951), not a zlib container.**
+  Причина падения CI: формат .dize хранит полные zlib-потоки (RFC 1950: заголовок `78 9C`
+  + Adler-32), а мы подавали их в кодек «как есть»; кодек, ожидая сырой deflate, трактовал
+  `78 9C` как deflate-блок и *молча* выдавал мусор (39 байт `2E C2…` вместо `00 13…`).
+  Saga-путь не падал, потому что zip-записи — именно сырой deflate.
+  Фикс: `inflateZlib` сам снимает заголовок/хвост, декодирует сердцевину и сверяет Adler-32;
+  zip-записи (.saga) дополнительно сверяются по CRC-32 из центрального каталога.
+  Урок: вывод любого декодера проверять контрольной суммой формата — иначе ошибка всплывает
+  далеко от причины как «повреждение данных».

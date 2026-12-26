@@ -35,7 +35,7 @@ public enum DizeParser {
             var payload = raw
             if encoding == 2 {
                 payload = xorDecode(raw)
-                payload = [UInt8](try ZipReader.inflateZlib(Data(payload)))
+                payload = try ZipReader.inflateZlib(payload)
                 // Диагностика: если распаковка дала не сырой размер, сразу видно,
                 // какой блок и насколько обрезан (раньше это всплывало непонятным
                 // «EOF» глубоко внутри разбора блока).
