@@ -23,8 +23,10 @@ public enum DizeParser {
         var blockIndex = 0
         while !r.isAtEnd {
             let blockStart = r.index
+            var tagStr = "????"
             do {
             let tag = try r.ascii(4)
+            tagStr = tag
             _ = try r.u16()
             let rawSize = Int(try r.u32())   // rawSize (распакованный размер)
             let stored = Int(try r.u32())
@@ -108,8 +110,11 @@ public enum DizeParser {
                 break
             }
             } catch let error as SagaDizeError {
+                // Диагностика: где именно застало — размер файла, позиция в потоке,
+                // тег блока и сколько байт уже прочитано.
                 throw SagaDizeError.corruptData(
-                    "блок#\(blockIndex) (поз. \(blockStart)): \(error.description)")
+                    "блок '\(tagStr)'#\(blockIndex) (поз. \(blockStart), r.index=\(r.index), "
+                    + "файл=\(data.count) байт): \(error.description)")
             }
             blockIndex += 1
         }

@@ -13,7 +13,9 @@ struct ByteReader {
     var isAtEnd: Bool { remaining == 0 }
 
     private mutating func take(_ n: Int) throws -> ArraySlice<UInt8> {
-        guard index + n <= data.count else { throw SagaDizeError.corruptData("EOF") }
+        guard index + n <= data.count else {
+            throw SagaDizeError.corruptData("EOF: нужен read на \(n) байт на poz \(index), а всего байт \(data.count)")
+        }
         let s = data[index..<(index + n)]
         index += n
         return s
