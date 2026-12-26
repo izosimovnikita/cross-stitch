@@ -60,9 +60,11 @@ struct ZipReader {
     }
 
     private static func readCentralDirectory(_ d: [UInt8], eocd: Int) throws -> [Entry] {
-        guard eocd + 6 <= d.count else { throw SagaDizeError.corruptData("EOCD") }
+        guard eocd + 22 <= d.count else { throw SagaDizeError.corruptData("EOCD") }
         let total = Int(d[eocd + 10]) | Int(d[eocd + 11]) << 8
+        // offset CD хранится в 4 байтах (не 2!): у больших zip >64КБ без этого парсер ломается
         var off = Int(d[eocd + 16]) | Int(d[eocd + 17]) << 8
+                | Int(d[eocd + 18]) << 16 | Int(d[eocd + 19]) << 24
         var result: [Entry] = []
         result.reserveCapacity(total)
         for _ in 0..<total {
